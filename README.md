@@ -1,51 +1,40 @@
-# iOS 離線網頁工具入口（PWA）
+# iOS 離線 App 安裝入口
 
-這個 repo 是你的 iOS 離線工具集合，目前入口頁 `index.html` 提供 7 個網頁工具可開啟（可加入 iPhone 主畫面使用）。
+[開啟入口頁](https://devilbats80224-pixel.github.io/LYWU/)
 
-## 每個網頁是做什麼的
+這個 Repo 是常用工具的入口：上方連到 3 個獨立的工作網頁，下方收錄 8 個工具和部分圖文 SOP。它不是共用資料庫，也不會替工作網頁登入或授權。
 
-1. `gas-detector-app/index.single.html`  
-   氣體偵測器與 CLPX 紙帶查詢，支援依氣體查詢與紙帶反查，含欄位設定、照片管理、JSON 匯入匯出備份。
+## 工作網頁
 
-2. `gas-leak-response-app/index.single.html`  
-   氣體洩漏應變資料管理，支援應變內容查詢、照片/檔案管理與 JSON 匯入匯出備份。
+| 工具 | 用途 |
+| --- | --- |
+| [SOP 管理](https://devilbats80224-pixel.github.io/sop-browser/) | 依資料夾和機型找手冊、搜尋關鍵字，在同一個預覽畫面閱讀或框選翻譯。 |
+| [翻譯翻譯](https://devilbats80224-pixel.github.io/offline-manual-translator/) | 在瀏覽器翻譯手冊，查看原文與譯文、框選局部並匯出。 |
+| [機台日誌](https://machine-logbook-beta.vercel.app/) | 填寫機台處理紀錄、用料和交接，也可查歷史紀錄。共用資料要連線；第一次請使用管理者提供的邀請連結。 |
 
-3. `照片去背合成助手.html`  
-   離線照片去背與合成工具，可做取樣色去背、筆刷修邊、光影融合與匯出成品圖。
+## 入口內的工具
 
-4. `inspection-audit-app/index.single.html`  
-   巡檢缺失稽核器：上傳 Excel 後設定分頁/欄位映射，執行交叉稽核並輸出結果摘要。
+| 編號 | 工具 | 用途 | 連結 |
+| --- | --- | --- | --- |
+| 1 | 氣體偵測器查詢 | 依氣體查可用的偵測器與 CLPX 紙帶，也能用紙帶反查對應氣體。 | [開啟工具](./gas-detector-app/index.single.html?v=20260308a) |
+| 2 | 氣體洩漏應變 | 查找各種氣體的危害資訊與洩漏應變資料，並管理相關照片與附件。 | [開啟工具](./gas-leak-response-app/index.single.html?v=20260319b) |
+| 3 | 照片去背合成助手 | 可離線載入背景圖與前景圖，做取樣色去背、筆刷修邊、陰影與光色融合後匯出。 | [開啟工具](./照片去背合成助手.html) |
+| 4 | F20 緊急應變資訊整合系統 | 把 F20 的應變工具與參考資料集中成分頁，方便依需求切換查找。 | [開啟工具](./f20-emergency-info-app/index.single.html?v=20260329a) |
+| 5 | 施工報表整理 | 匯入施工資料，依規則分類、核對與修改，再匯出報表及件數統計。 | [開啟工具](./general-count-v4-app/index.single.html?v=20260413b)、[圖文 SOP](./general-count-v4-app/sop/index.html?v=20260418a) |
+| 6 | 輻射臂章檢點 | 記錄輻射臂章的發放與繳回，快速核對未繳回臂章並查詢歷史紀錄。 | [開啟工具](./radiation-armband-v20-app/index.single.html?v=20260308a)、[圖文 SOP](./radiation-armband-v20-app/sop/index.html?v=20260509a) |
+| 7 | 送氣／送化作業申請與隔離管理系統 | 新增送氣或送化申請、記錄隔離點位，並追蹤作業狀態與結束確認。 | [開啟工具](./gas-chemical-workflow-app/index.single.html?v=20260416d)、[圖文 SOP](./gas-chemical-workflow-app/sop/index.html?v=20260417a) |
+| 8 | 添加劑紀錄管理 | 記錄各機台的水位、巡檢結果與加酸批次，方便回查、匯出與備份。 | [開啟工具](./additive-record-tool/index.single.html?v=20260425a) |
 
-5. `f20-emergency-info-app/index.single.html`  
-   F20 緊急應變資訊整合系統：以分頁方式集中查看與管理應變資訊。
+## iPhone 使用方式
 
-6. `general-count-v4-app/index.single.html`  
-   施工報表整理：施工報表資料編修、整理與匯入匯出。
+1. 在 Safari 開啟入口，再點進要用的工具。
+2. 想放到 iPhone 主畫面，請按「分享」→「加入主畫面」。
+3. 需要離線時，先在線上開啟工具，之後用飛航模式確認要用的頁面與功能可開啟。外部工作網頁、連線查詢與共用資料不保證離線可用。
+4. 如工具有備份功能，換裝置或清除瀏覽器資料前請先備份。
 
-7. `radiation-armband-v20-app/index.single.html`  
-   輻射臂章檢點：臂章發放/繳回管理與紀錄查詢。
+## 維護
 
-## 主要檔案
-
-- `index.html`：iOS 離線 App 安裝入口（7 個工具連結）
-- `serve_apps.sh`：本機啟動 HTTP Server，提供 iPhone Safari 安裝入口
-- `build_apps.sh`：目前用於重建氣體相關兩個 App（`gas-detector-app`、`gas-leak-response-app`）
-
-## iPhone 使用流程
-
-1. 在 Mac 終端執行：
-
-```bash
-cd /Users/devil/Downloads/施工管制表/20260111/目前修改版/20260103/ios_offline_apps
-./serve_apps.sh 8787
-```
-
-2. iPhone 與 Mac 連同一個 Wi-Fi。
-3. iPhone Safari 開啟：`http://<你的Mac區網IP>:8787/`
-4. 點進任一工具頁，按「分享」→「加入主畫面」。
-5. 第一次開啟每個工具後停留 3-5 秒，讓離線快取完成。
-
-## 備註
-
-- 這些工具是單機離線網頁方案，不需 App Store 上架。
-- 建議定期用各工具內建的 JSON 匯出做備份。
+- `index.html` 是入口。GitHub Pages 由 `main` 發布；工作網頁各自在原站維護。
+- 在 Repo 根目錄執行 `./serve_apps.sh 8787` 可開本機測試站。同一 Wi-Fi 的 iPhone 可在 Safari 開啟終端顯示的區網網址。
+- `./build_apps.sh` 用於重建氣體偵測器與氣體洩漏應變兩個 App。
+- GitHub Actions 檢查入口、連結、HTML 與離線 App 資產。
