@@ -11,7 +11,7 @@ OFFLINE_LINKS = [
     "./gas-detector-app/index.single.html?v=20260308a",
     "./gas-leak-response-app/index.single.html?v=20260319b",
     "./照片去背合成助手.html",
-    "./f20-emergency-info-app/index.single.html?v=20260329a",
+    "./f20-emergency-info-app/index.single.html?v=20261218b",
     "./general-count-v4-app/index.single.html?v=20260413b",
     "./general-count-v4-app/sop/index.html?v=20260418a",
     "./radiation-armband-v20-app/index.single.html?v=20260308a",
