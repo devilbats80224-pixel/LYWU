@@ -19,7 +19,7 @@
 | 1 | 氣體偵測器查詢 | 依氣體查可用的偵測器與 CLPX 紙帶，也能用紙帶反查對應氣體。 | [開啟工具](./gas-detector-app/index.single.html?v=20260308a) |
 | 2 | 氣體洩漏應變 | 查找各種氣體的危害資訊與洩漏應變資料，並管理相關照片與附件。 | [開啟工具](./gas-leak-response-app/index.single.html?v=20260319b) |
 | 3 | 照片去背合成助手 | 可離線載入背景圖與前景圖，做取樣色去背、筆刷修邊、陰影與光色融合後匯出。 | [開啟工具](./照片去背合成助手.html) |
-| 4 | 緊急應變資訊整合系統 | 把應變工具與參考資料集中成分頁，方便依需求切換查找。 | [開啟工具](./f20-emergency-info-app/index.single.html?v=20260329a) |
+| 4 | 緊急應變資訊整合系統 | 把應變工具與參考資料集中成分頁，方便依需求切換查找。 | [開啟工具](./f20-emergency-info-app/index.single.html?v=20261218b) |
 | 5 | 施工報表整理 | 匯入施工資料，依規則分類、核對與修改，再匯出報表及件數統計。 | [開啟工具](./general-count-v4-app/index.single.html?v=20260413b)、[圖文 SOP](./general-count-v4-app/sop/index.html?v=20260418a) |
 | 6 | 輻射臂章檢點 | 記錄輻射臂章的發放與繳回，快速核對未繳回臂章並查詢歷史紀錄。 | [開啟工具](./radiation-armband-v20-app/index.single.html?v=20260308a)、[圖文 SOP](./radiation-armband-v20-app/sop/index.html?v=20260509a) |
 | 7 | 送氣／送化作業申請與隔離管理系統 | 新增送氣或送化申請、記錄隔離點位，並追蹤作業狀態與結束確認。 | [開啟工具](./gas-chemical-workflow-app/index.single.html?v=20260416d)、[圖文 SOP](./gas-chemical-workflow-app/sop/index.html?v=20260417a) |
