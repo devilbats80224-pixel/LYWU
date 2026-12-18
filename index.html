@@ -15,6 +15,14 @@
     .btn + .btn{margin-left:8px}
     .btn.secondary{background:#5f7fc8}
     .small{color:var(--sub);font-size:13px;line-height:1.55}
+    .work-tools{margin:18px 0 24px}
+    .work-tools>h2{font-size:19px;margin:0 0 5px}
+    .work-tools>.small{margin-top:0}
+    .work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr));gap:10px}
+    .work-grid .card{margin:0;display:flex;flex-direction:column;align-items:flex-start}
+    .work-grid h3{margin:0;font-size:17px}
+    .work-grid .small{flex:1;margin:6px 0 12px}
+    .work-grid .btn{line-height:24px}
     ul{margin:8px 0 0 18px;padding:0}
     li{margin:4px 0}
   </style>
@@ -22,6 +30,28 @@
 <body>
   <div class="wrap">
     <h1>iOS 離線 App 安裝入口</h1>
+
+    <section id="work-tools" class="work-tools" aria-labelledby="work-tools-title">
+      <h2 id="work-tools-title">工作網頁</h2>
+      <p class="small">開啟各工具的正式網址；不影響下方已安裝的離線 App。</p>
+      <div class="work-grid">
+        <article class="card">
+          <h3>SOP 管理</h3>
+          <p class="small">依分類找手冊、搜尋關鍵字，直接在預覽中查看與框選翻譯。</p>
+          <a class="btn" href="https://devilbats80224-pixel.github.io/sop-browser/">開啟 SOP 管理</a>
+        </article>
+        <article class="card">
+          <h3>翻譯翻譯</h3>
+          <p class="small">在瀏覽器處理手冊，查看原文對照、框選翻譯及匯出。</p>
+          <a class="btn" href="https://devilbats80224-pixel.github.io/offline-manual-translator/">開啟翻譯翻譯</a>
+        </article>
+        <article class="card">
+          <h3>機台日誌</h3>
+          <p class="small">填寫機台處理紀錄與交接、查詢舊紀錄。共用資料需要連線，沿用原有邀請權限。</p>
+          <a class="btn" href="https://machine-logbook-beta.vercel.app/">開啟機台日誌</a>
+        </article>
+      </div>
+    </section>
 
     <div class="card">
       <h2>1) 氣體偵測器查詢</h2>
