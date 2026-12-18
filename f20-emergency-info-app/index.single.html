@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>F20緊急應變資訊整合系統</title>
+  <title>緊急應變資訊整合系統</title>
   <style>
     :root {
       --bg: #eef2f8;
@@ -468,7 +468,7 @@
 <body>
   <div class="app-shell">
     <header class="top-bar">
-      <h1 id="appTitle" class="title">F20緊急應變資訊整合系統</h1>
+      <h1 id="appTitle" class="title">緊急應變資訊整合系統</h1>
       <button id="openSettingsBtn" class="settings-btn" type="button">設定</button>
     </header>
 
@@ -534,7 +534,7 @@
       var UPLOAD_DB_NAME = "f20_emergency_hub_uploads";
       var UPLOAD_DB_VERSION = 1;
       var UPLOAD_STORE_NAME = "uploaded_html_by_tab";
-      var DEFAULT_TITLE = "F20緊急應變資訊整合系統";
+      var DEFAULT_TITLE = "緊急應變資訊整合系統";
 
       var state = loadState();
 
@@ -615,6 +615,12 @@
         return hh + ":" + mm + ":" + ss;
       }
 
+      function normalizeTitle(value) {
+        var title = typeof value === "string" ? value.trim() : "";
+        // Older saved defaults should follow the new name; leave custom titles alone.
+        return !title || /^F20\s*緊急應變資訊整合系統$/i.test(title) ? DEFAULT_TITLE : title;
+      }
+
       function loadState() {
         var parsed = null;
         try {
@@ -643,7 +649,7 @@
         });
 
         return {
-          title: typeof parsed.title === "string" && parsed.title.trim() ? parsed.title.trim() : DEFAULT_TITLE,
+          title: normalizeTitle(parsed.title),
           activeTabId: activeExists ? parsed.activeTabId : normalizedTabs[0].id,
           tabs: normalizedTabs
         };
@@ -724,7 +730,7 @@
         });
 
         return {
-          title: typeof rawState.title === "string" && rawState.title.trim() ? rawState.title.trim() : DEFAULT_TITLE,
+          title: normalizeTitle(rawState.title),
           activeTabId: activeExists ? rawState.activeTabId : normalizedTabs[0].id,
           tabs: normalizedTabs
         };
@@ -1516,7 +1522,7 @@
           return tab.id === preferredActiveId;
         });
         return {
-          title: titleInput.value.trim() || DEFAULT_TITLE,
+          title: normalizeTitle(titleInput.value),
           tabs: normalizedTabs,
           activeTabId: activeExists ? preferredActiveId : normalizedTabs[0].id
         };
@@ -1566,7 +1572,7 @@
           ? state
           : buildStateFromEditor();
         var payload = buildExportPayload(config);
-        downloadJsonFile("F20_設定匯出_" + formatExportTime() + ".json", payload);
+        downloadJsonFile("緊急應變_設定匯出_" + formatExportTime() + ".json", payload);
       }
 
       function onImportSettings() {
@@ -1598,7 +1604,7 @@
         });
 
         return {
-          title: typeof config.title === "string" && config.title.trim() ? config.title.trim() : DEFAULT_TITLE,
+          title: normalizeTitle(config.title),
           tabs: normalizedTabs,
           activeTabId: activeExists ? importedActiveId : normalizedTabs[0].id
         };
