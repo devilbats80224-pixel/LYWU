@@ -6,6 +6,7 @@ WORK_TOOLS = [
     "https://devilbats80224-pixel.github.io/sop-browser/",
     "https://devilbats80224-pixel.github.io/offline-manual-translator/",
     "https://machine-logbook-beta.vercel.app/",
+    "https://parts-order-log.vercel.app/",
 ]
 OFFLINE_LINKS = [
     "./gas-detector-app/index.single.html?v=20260308a",
@@ -89,9 +90,9 @@ class LauncherTest(unittest.TestCase):
         self.assertEqual(self.page.anchors, OFFLINE_LINKS)
 
     def test_work_section_links_to_public_root_pages_only(self):
-        self.assertEqual(self.page.external, WORK_TOOLS, "launcher must have three exact entry URLs without invites")
+        self.assertEqual(self.page.external, WORK_TOOLS, "launcher must have four exact entry URLs without invites")
         self.assertEqual(self.page.embeds, [])
-        for text in ("SOP 管理", "翻譯翻譯", "機台日誌", "需要連線"):
+        for text in ("SOP 管理", "翻譯翻譯", "機台日誌", "料件訂單", "需要連線", "既有私有權限"):
             self.assertIn(text, "".join(self.page.labels))
 
     def test_retired_audit_not_shipped(self):
@@ -106,6 +107,7 @@ class LauncherTest(unittest.TestCase):
 
     def test_readme_matches_launcher_and_documents_installation(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("4 個獨立的工作網頁", readme)
         for url in WORK_TOOLS:
             self.assertIn(url, readme)
         for i, (name, description) in enumerate(OFFLINE_TOOLS, 1):
