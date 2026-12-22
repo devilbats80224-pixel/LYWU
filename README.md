@@ -2,7 +2,7 @@
 
 [開啟入口頁](https://devilbats80224-pixel.github.io/LYWU/)
 
-這個 Repo 是常用工具的入口：上方連到 3 個獨立的工作網頁，下方收錄 8 個工具和部分圖文 SOP。它不是共用資料庫，也不會替工作網頁登入或授權。
+這個 Repo 是常用工具的入口：上方連到 4 個獨立的工作網頁，下方收錄 8 個工具和部分圖文 SOP。它不是共用資料庫，也不會替工作網頁登入或授權。
 
 ## 工作網頁
 
@@ -11,6 +11,7 @@
 | [SOP 管理](https://devilbats80224-pixel.github.io/sop-browser/) | 依資料夾和機型找手冊、搜尋關鍵字，在同一個預覽畫面閱讀或框選翻譯。 |
 | [翻譯翻譯](https://devilbats80224-pixel.github.io/offline-manual-translator/) | 在瀏覽器翻譯手冊，查看原文與譯文、框選局部並匯出。 |
 | [機台日誌](https://machine-logbook-beta.vercel.app/) | 填寫機台處理紀錄、用料和交接，也可查歷史紀錄。共用資料要連線；第一次請使用管理者提供的邀請連結。 |
+| [料件訂單](https://parts-order-log.vercel.app/) | 以料號查料、開單，追蹤交期及到料，並匯入領料單。沿用既有私有權限，入口頁不提供登入或邀請。 |
 
 ## 入口內的工具
 

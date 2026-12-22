@@ -18,7 +18,8 @@
     .work-tools{margin:18px 0 24px}
     .work-tools>h2{font-size:19px;margin:0 0 5px}
     .work-tools>.small{margin-top:0}
-    .work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr));gap:10px}
+    .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    @media(max-width:480px){.work-grid{grid-template-columns:minmax(0,1fr)}}
     .work-grid .card{margin:0;display:flex;flex-direction:column;align-items:flex-start}
     .work-grid h3{margin:0;font-size:17px}
     .work-grid .small{flex:1;margin:6px 0 12px}
@@ -49,6 +50,11 @@
           <h3>機台日誌</h3>
           <p class="small">填寫機台處理紀錄與交接、查詢舊紀錄。共用資料需要連線，沿用原有邀請權限。</p>
           <a class="btn" href="https://machine-logbook-beta.vercel.app/">開啟機台日誌</a>
+        </article>
+        <article class="card">
+          <h3>料件訂單</h3>
+          <p class="small">查料號、開單，追蹤預計交期與到料狀態，也能匯入領料單。需連線並沿用既有私有權限。</p>
+          <a class="btn" href="https://parts-order-log.vercel.app/">開啟料件訂單</a>
         </article>
       </div>
     </section>
