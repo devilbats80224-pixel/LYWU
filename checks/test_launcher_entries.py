@@ -44,7 +44,7 @@ class Launcher(HTMLParser):
         self.external = []
         self.embeds = []
         self.labels = []
-        self.numbered_headings = []
+        self.offline_headings = []
         self.tool_descriptions = []
         self.capture = None
         self.captured = []
@@ -65,8 +65,8 @@ class Launcher(HTMLParser):
     def handle_endtag(self, tag):
         if self.capture == tag:
             value = "".join(self.captured).strip()
-            if tag == "h2" and value[:1].isdigit():
-                self.numbered_headings.append(value)
+            if tag == "h2":
+                self.offline_headings.append(value)
             elif tag == "p":
                 self.tool_descriptions.append(value)
             self.capture = None
@@ -99,10 +99,8 @@ class LauncherTest(unittest.TestCase):
         self.assertNotIn("巡檢缺失稽核器", self.html, "the retired tool is still listed")
         self.assertFalse((ROOT / "inspection-audit-app").exists(), "the old direct URL must not ship")
 
-    def test_offline_cards_have_consecutive_numbers_and_specific_descriptions(self):
-        self.assertEqual(self.page.numbered_headings, [
-            f"{i}) {name}" for i, (name, _) in enumerate(OFFLINE_TOOLS, 1)
-        ])
+    def test_offline_cards_have_plain_titles_and_specific_descriptions(self):
+        self.assertEqual(self.page.offline_headings, [name for name, _ in OFFLINE_TOOLS] + ["離線使用提示"])
         self.assertEqual(self.page.tool_descriptions, [description for _, description in OFFLINE_TOOLS])
 
     def test_readme_matches_launcher_and_documents_installation(self):
