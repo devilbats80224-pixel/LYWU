@@ -1,18 +1,23 @@
 import assert from 'node:assert/strict'
 import { readFile, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { webkit } from 'playwright'
+import { webkit,chromium,devices } from 'playwright'
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
 const output = process.env.PORTAL_SCREENSHOTS
 if (output) await mkdir(output, {recursive:true})
-const browser = await webkit.launch({headless:true})
+for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chromium,'Pixel 7']]) {
+const browser = await launcher.launch({headless:true})
 try {
-  for (const width of [280,375,390,430,1280]) {
-    const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1})
+  for (const width of [280,320,375,390,430,1280]) {
+    const page = await browser.newPage({...(width<700?devices[device]:{}),viewport:{width,height:900},deviceScaleFactor:1})
     await page.route('**/*', r=>r.abort())
     await page.setContent(html)
-    if (width===390) {
+    assert.equal(await page.title(),'工作工具箱')
+    assert.equal(await page.locator('h1').innerText(),'工作工具箱')
+    assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),'工作工具箱')
+    assert.equal(await page.getByText('手機安裝：iOS Safari',{exact:false}).count(),7)
+    if (width===390&&engine==='ios') {
       const prior = await page.evaluate(() => {
         const wrappers=[...document.querySelectorAll('.card-actions')]
         for (const wrapper of wrappers) wrapper.replaceWith(...wrapper.childNodes)
@@ -56,8 +61,9 @@ try {
       }
     }
     assert.equal(first.title.fontSize,'24px')
-    if(output) await page.screenshot({path:join(output,'after-'+width+'.png'),fullPage:true})
-    console.log('PASS: actual WebKit layout width='+width+' 12 tool cards')
+    if(output) await page.screenshot({path:join(output,'after-'+engine+'-'+width+'.png'),fullPage:true})
+    console.log('PASS: actual '+engine+' layout width='+width+' 12 tool cards')
     await page.close()
   }
 } finally { await browser.close() }
+}
