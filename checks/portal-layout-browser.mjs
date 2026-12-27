@@ -38,7 +38,13 @@ try {
     assert.equal(await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),'assets/fabhub-180.png')
     assert.equal(await page.locator('link[rel="manifest"]').getAttribute('href'),'manifest.webmanifest')
     assert.equal(await page.evaluate(async()=>{const m=await fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json());return m.name}),'FabHub')
-    assert.equal(await page.getByText('手機安裝：iOS Safari',{exact:false}).count(),7)
+    const expectedMobile='手機安裝：iOS Safari「分享」→「加入主畫面」；Android Chrome「⋮」→「加到主畫面」或「安裝應用程式」。'
+    const cardCopy=await page.evaluate(()=>[...document.querySelectorAll('.card')].filter(c=>c.querySelector('.card-actions')).map(c=>{
+      const a=c.querySelector('.card-actions'),p=c.querySelector('.mobile-install'),b=a.querySelector('.btn:not(.secondary)'),r=c.getBoundingClientRect(),q=p?.getBoundingClientRect(),t=a.getBoundingClientRect()
+      return {title:b?.textContent,install:p?.textContent,one:c.querySelectorAll('.mobile-install').length,below:!!q&&q.top>=t.bottom&&q.height>0,inside:!!q&&q.left>=r.left&&q.right<=r.right&&q.bottom<=r.bottom}
+    }))
+    assert.equal(cardCopy.length,12)
+    for(const c of cardCopy)assert.deepEqual(c,{title:'開啟APP頁面',install:expectedMobile,one:1,below:true,inside:true})
     if (width===390&&engine==='ios') {
       const prior = await page.evaluate(() => {
         const wrappers=[...document.querySelectorAll('.card-actions')]
