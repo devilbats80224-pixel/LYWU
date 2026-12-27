@@ -8,7 +8,7 @@ WORK_TOOLS = [
     "https://machine-logbook-beta.vercel.app/",
     "https://parts-order-log.vercel.app/",
 ]
-WORK_GUIDES = ["https://devilbats80224-pixel.github.io/sop-browser/sop/index.html"]
+WORK_GUIDES = {WORK_TOOLS[0]: "https://devilbats80224-pixel.github.io/sop-browser/sop/index.html", WORK_TOOLS[3]: "https://parts-order-log.vercel.app/sop/index.html"}
 OFFLINE_LINKS = [
     "https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html",
     "https://devilbats80224-pixel.github.io/gas-detector-app/sop/",
@@ -110,7 +110,7 @@ class LauncherTest(unittest.TestCase):
             self.assertEqual(sorted(x.name for x in (ROOT / path).iterdir()), ["index.html"])
 
     def test_work_section_links_to_public_root_pages_only(self):
-        self.assertEqual(self.page.external, [WORK_TOOLS[0], *WORK_GUIDES, *WORK_TOOLS[1:]], "launcher must have four exact entry URLs plus only approved guide, without invites")
+        self.assertEqual(self.page.external, [link for app in WORK_TOOLS for link in [app] + ([WORK_GUIDES[app]] if app in WORK_GUIDES else [])], "launcher must have four exact entry URLs plus only approved live guides, without invites")
         self.assertEqual(self.page.embeds, [])
         for text in ("SOP 管理", "翻譯翻譯", "機台日誌", "料件訂單", "需要連線", "既有私有權限"):
             self.assertIn(text, "".join(self.page.labels))
@@ -126,7 +126,7 @@ class LauncherTest(unittest.TestCase):
     def test_readme_matches_launcher_and_documents_installation(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("4 個獨立的工作網頁", readme)
-        for url in WORK_TOOLS + WORK_GUIDES:
+        for url in WORK_TOOLS + list(WORK_GUIDES.values()):
             self.assertIn(url, readme)
         for i, (name, description) in enumerate(OFFLINE_TOOLS, 1):
             self.assertIn(f"| {i} | {name} | {description} |", readme)
