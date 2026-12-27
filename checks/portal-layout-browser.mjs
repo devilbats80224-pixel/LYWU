@@ -4,6 +4,17 @@ import { join } from 'node:path'
 import { webkit,chromium,devices } from 'playwright'
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
+const manifestText=await readFile(new URL('../manifest.webmanifest',import.meta.url),'utf8')
+const manifest=JSON.parse(manifestText)
+assert.deepEqual([manifest.name,manifest.short_name,manifest.id,manifest.start_url,manifest.scope],['WorkHub｜工作中樞','WorkHub','./','./','./'])
+const icons=new Map()
+for(const size of [180,192,512]){
+ const path='assets/workhub-'+size+'.png',bytes=await readFile(new URL('../'+path,import.meta.url))
+ assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[size,size])
+ icons.set(path,bytes)
+}
+assert.deepEqual(manifest.icons.map(x=>[x.src,x.sizes,x.purpose]),[['assets/workhub-192.png','192x192','any'],['assets/workhub-512.png','512x512','any maskable']])
+const local='https://portal.test/LYWU/'
 const output = process.env.PORTAL_SCREENSHOTS
 if (output) await mkdir(output, {recursive:true})
 for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chromium,'Pixel 7']]) {
@@ -11,11 +22,22 @@ const browser = await launcher.launch({headless:true})
 try {
   for (const width of [280,320,375,390,430,1280]) {
     const page = await browser.newPage({...(width<700?devices[device]:{}),viewport:{width,height:900},deviceScaleFactor:1})
-    await page.route('**/*', r=>r.abort())
-    await page.setContent(html)
-    assert.equal(await page.title(),'工作工具箱')
-    assert.equal(await page.locator('h1').innerText(),'工作工具箱')
-    assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),'工作工具箱')
+    await page.route('**/*', r=>{
+      const url=r.request().url()
+      if(url===local)return r.fulfill({contentType:'text/html',body:html})
+      if(url===local+'manifest.webmanifest')return r.fulfill({contentType:'application/manifest+json',body:manifestText})
+      const icon=icons.get(url.slice(local.length))
+      if(url.startsWith(local)&&icon)return r.fulfill({contentType:'image/png',body:icon})
+      return r.abort()
+    })
+    await page.goto(local)
+    assert.equal(await page.title(),'WorkHub｜工作中樞')
+    assert.equal(await page.locator('h1').innerText(),'WorkHub｜工作中樞')
+    assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),'WorkHub｜工作中樞')
+    assert.equal(await page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute('content'),'WorkHub')
+    assert.equal(await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),'assets/workhub-180.png')
+    assert.equal(await page.locator('link[rel="manifest"]').getAttribute('href'),'manifest.webmanifest')
+    assert.equal(await page.evaluate(async()=>{const m=await fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json());return m.name}),'WorkHub｜工作中樞')
     assert.equal(await page.getByText('手機安裝：iOS Safari',{exact:false}).count(),7)
     if (width===390&&engine==='ios') {
       const prior = await page.evaluate(() => {
