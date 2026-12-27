@@ -42,9 +42,9 @@ async function seed(page,base,f){
  await page.evaluate(async({locals,dbs})=>{
   for(const [k,v] of locals)localStorage.setItem(k,v);
   for(const spec of dbs){
-   const db=await new Promise((ok,no)=>{const r=indexedDB.open(spec.name,1);r.onupgradeneeded=()=>r.result.createObjectStore(spec.store);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
+   const db=await new Promise((ok,no)=>{const r=indexedDB.open(spec.name,1);r.onupgradeneeded=()=>r.result.createObjectStore(spec.store);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error('synthetic IDB open '+spec.name+' '+(r.error?.name||'unknown')));});
    try{const data=spec.png?{...spec.value,blob:new Blob([Uint8Array.from(atob(spec.png),c=>c.charCodeAt(0))],{type:'image/png'})}:spec.value;
-    await new Promise((ok,no)=>{const t=db.transaction(spec.store,'readwrite');t.objectStore(spec.store).put(data,spec.key);t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error);});
+    await new Promise((ok,no)=>{const t=db.transaction(spec.store,'readwrite'),q=t.objectStore(spec.store).put(data,spec.key);q.onerror=()=>no(Error('synthetic IDB put '+spec.name+' '+(q.error?.name||'unknown')));t.oncomplete=ok;t.onerror=t.onabort=e=>no(Error('synthetic IDB write '+spec.name+' '+e.type+' '+(t.error?.name||'unknown')));});
    }finally{db.close();}
   }
  },{locals:f.locals,dbs:f.dbs});
@@ -52,8 +52,8 @@ async function seed(page,base,f){
 async function verifyUnchanged(page,f){
  const actual=await page.evaluate(async({locals,dbs})=>{
   const out={locals:locals.map(([k])=>[k,localStorage.getItem(k)]),dbs:[]};
-  for(const spec of dbs){const db=await new Promise((ok,no)=>{const r=indexedDB.open(spec.name);r.onupgradeneeded=()=>{r.transaction.abort();no(Error('missing database'));};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
-   try{const value=await new Promise((ok,no)=>{const t=db.transaction(spec.store,'readonly'),q=t.objectStore(spec.store).get(spec.key);t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error);});
+  for(const spec of dbs){const db=await new Promise((ok,no)=>{const r=indexedDB.open(spec.name);r.onupgradeneeded=()=>{r.transaction.abort();no(Error('missing database'));};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error('synthetic IDB open '+spec.name+' '+(r.error?.name||'unknown')));});
+   try{const value=await new Promise((ok,no)=>{const t=db.transaction(spec.store,'readonly'),q=t.objectStore(spec.store).get(spec.key);q.onerror=()=>no(Error('synthetic IDB get '+spec.name+' '+(q.error?.name||'unknown')));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=e=>no(Error('synthetic IDB read '+spec.name+' '+e.type+' '+(t.error?.name||'unknown')));});
     if(spec.png){const bytes=Array.from(new Uint8Array(await value.blob.arrayBuffer())),{blob,...meta}=value;out.dbs.push({value:meta,bytes});}else out.dbs.push({value});
    }finally{db.close();}
   }return out;
@@ -76,7 +76,7 @@ try{
  }
  for(const [name,[route,target]] of Object.entries(routes)){stage='empty-'+name;const {c,check}=await context(target);try{const p=await c.newPage();await p.goto(base+'/LYWU/'+encodeURI(route));await p.waitForURL(target,{timeout:12000});check(1);}finally{await c.close();}}
  stage='standalone-empty';{const {c,check}=await context(null,true);try{const p=await c.newPage();await p.goto(base+'/LYWU/'+routes.radiation[0]);await p.locator('#current-link[href]').waitFor();assert.equal(await p.locator('#current-link').getAttribute('href'),routes.radiation[1]);assert.ok(p.url().startsWith(base));check(0);}finally{await c.close();}}
- for(const [name,f] of Object.entries(fixtures)){stage='backup-'+name;const {c,check}=await context();try{const p=await c.newPage();await seed(p,base,f);await p.goto(base+'/LYWU/'+routes[name][0]);await p.locator('#current-link[href]').waitFor({timeout:12000});assert.equal(await p.locator('#current-link').getAttribute('href'),routes[name][1]);const b=await downloaded(p,p.locator('#backups button').first());f.verify(b);await verifyUnchanged(p,f);assert.ok(p.url().startsWith(base));check(0);}finally{await c.close();}}
+ for(const [name,f] of Object.entries(fixtures)){stage='backup-'+name+'-seed';const {c,check}=await context();try{const p=await c.newPage();await seed(p,base,f);stage='backup-'+name+'-open';await p.goto(base+'/LYWU/'+routes[name][0]);await p.locator('#current-link[href]').waitFor({timeout:12000});assert.equal(await p.locator('#current-link').getAttribute('href'),routes[name][1]);stage='backup-'+name+'-download';const b=await downloaded(p,p.locator('#backups button').first());stage='backup-'+name+'-compare';f.verify(b);stage='backup-'+name+'-unchanged';await verifyUnchanged(p,f);assert.ok(p.url().startsWith(base));check(0);}finally{await c.close();}}
  stage='damaged-radiation';{const {c,check}=await context();try{const f={locals:[['badge_system_state_v18','TEST damaged JSON']],dbs:[]};const p=await c.newPage();await seed(p,base,f);await p.goto(base+'/LYWU/'+routes.radiation[0]);const b=await downloaded(p,p.locator('#backups button').first());assert.equal(b.format,'radiation-v18-raw-recovery-only');assert.equal(b.raw,'TEST damaged JSON');await verifyUnchanged(p,f);assert.ok(p.url().startsWith(base));check(0);}finally{await c.close();}}
  console.log(JSON.stringify({legacyActualBrowser:'verified',emptyRoutes:6,standaloneEmptyHeld:1,localBackupRoutes:5,corruptRecoveryHeld:1,externalRequests:0,syntheticOnly:true}));
 }catch(e){console.error(JSON.stringify({stage:'legacy-actual-browser-held',firstFailure:stage,error:e.name,detail:String(e.message).split('\n')[0].slice(0,180)}));process.exitCode=1;}finally{await browser?.close();server.closeAllConnections();if(server.listening)await new Promise(r=>server.close(r));}
