@@ -1,4 +1,4 @@
-# WorkHub｜工作中樞
+# WorkHub
 
 [開啟入口頁](https://devilbats80224-pixel.github.io/LYWU/)
 
