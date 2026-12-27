@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import http from 'node:http';
 import {fileURLToPath} from 'node:url';
 import {webkit,devices} from 'playwright';
@@ -33,6 +34,7 @@ const leak={gases:{TEST:{detectors:['SYNTHETIC']}},paper2gas:{},detectors:['SYNT
 const fixtures={
  f20:{locals:[['f20_emergency_hub_config_v1',JSON.stringify(config)]],dbs:[{name:'f20_emergency_hub_uploads',store:'uploaded_html_by_tab',keyPath:'tabId',key:'synthetic',value:{tabId:'synthetic',uploadedHtml:'<p>TEST ONLY</p>'}}],verify:b=>{assert.equal(b.schema,'f20_emergency_hub_config');assert.equal(b.config.tabs[0].uploadedHtml,'<p>TEST ONLY</p>');assert.equal(b.config.title,'測試');}},
  additive:{locals:[],dbs:[{name:'additive-record-state-db-v1',store:'app_state',keyPath:'id',key:'state_v1',value:{id:'state_v1',payload:additive}},{name:'additive-record-image-db-v1',store:'images',keyPath:'id',key:'TEST-IMAGE',value:{id:'TEST-IMAGE',name:'TEST.png',type:'image/png',size:Buffer.from(png,'base64').length,created_at:'2026-12-27T00:00:00Z'},png}],verify:b=>{assert.deepEqual(b.state,additive);assert.equal(b.images[0].dataURL,'data:image/png;base64,'+png);}},
+ additiveFallback:{route:'additive',locals:[['additive-record-offline-single.v2',JSON.stringify(additive)],['additive-img-fallback:TEST-IMAGE','data:image/png;base64,'+png],['additive-img-fallback:TEST-IMAGE:meta',JSON.stringify({id:'TEST-IMAGE',name:'TEST.png',type:'image/png',size:Buffer.from(png,'base64').length})]],dbs:[],verify:b=>{assert.deepEqual(b.state,additive);assert.equal(b.images[0].dataURL,'data:image/png;base64,'+png);}},
  chemical:{locals:[['gas_chemical_workflow_offline_v1',JSON.stringify(chemical)]],dbs:[],verify:b=>assert.deepEqual(b,chemical)},
  radiation:{locals:[['badge_system_state_v18',JSON.stringify(radiation)]],dbs:[],verify:b=>assert.deepEqual(b,radiation)},
  leak:{locals:[['gas_leak_response_page_zoom','115']],dbs:[{name:'gas_leak_response_storage_embedded_json_v2',store:'kv',key:'full_db',value:leak}],verify:b=>{assert.equal(b.type,'gas_leak_response_full_config');assert.equal(b.version,3);assert.deepEqual(b.db,leak);}}
@@ -67,16 +69,20 @@ async function downloaded(page,button){
 let browser,stage='launch';
 try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;browser=await webkit.launch();
- async function context(expected=null,standalone=false){
-  const c=await browser.newContext({...devices['iPhone 13'],acceptDownloads:true,serviceWorkers:'block'});
+ async function context(expected=null,standalone=false,persistent=false){
+  const options={...devices['iPhone 13'],acceptDownloads:true,serviceWorkers:'block'};let profile=null,c;
+  try{
+   if(persistent){profile=fs.mkdtempSync(path.join(process.env.RUNNER_TEMP||os.tmpdir(),'lywu-synthetic-webkit-'));c=await webkit.launchPersistentContext(profile,options);}
+   else c=await browser.newContext(options);
+  }catch(e){if(profile)fs.rmSync(profile,{recursive:true,force:true});throw e;}
   if(standalone)await c.addInitScript(()=>Object.defineProperty(navigator,'standalone',{value:true}));
   let outside=0,redirects=0;
   await c.route(/^https?:/u,r=>{const u=r.request().url();if(u.startsWith(base+'/'))return r.continue();if(expected===u&&r.request().isNavigationRequest()){redirects++;return r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><html><head><title>Synthetic redirect destination</title><link rel="icon" href="data:,"></head><body></body></html>'});}outside++;return r.abort();});
-  return {c,check:n=>{assert.equal(outside,0);assert.equal(redirects,n);}};
+  return {c,close:async()=>{try{await c.close();}finally{if(profile)fs.rmSync(profile,{recursive:true,force:true});}},check:n=>{assert.equal(outside,0);assert.equal(redirects,n);}};
  }
- for(const [name,[route,target]] of Object.entries(routes)){stage='empty-'+name;const {c,check}=await context(target);try{const p=await c.newPage();await p.goto(base+'/LYWU/'+encodeURI(route));await p.waitForURL(target,{timeout:12000});check(1);}finally{await c.close();}}
- stage='standalone-empty';{const {c,check}=await context(null,true);try{const p=await c.newPage();await p.goto(base+'/LYWU/'+routes.radiation[0]);await p.locator('#current-link[href]').waitFor();assert.equal(await p.locator('#current-link').getAttribute('href'),routes.radiation[1]);assert.ok(p.url().startsWith(base));check(0);}finally{await c.close();}}
- for(const [name,f] of Object.entries(fixtures)){stage='backup-'+name+'-seed';const {c,check}=await context();try{const p=await c.newPage();await seed(p,base,f);stage='backup-'+name+'-open';await p.goto(base+'/LYWU/'+routes[name][0]);await p.locator('#current-link[href]').waitFor({timeout:12000});assert.equal(await p.locator('#current-link').getAttribute('href'),routes[name][1]);stage='backup-'+name+'-download';const b=await downloaded(p,p.locator('#backups button').first());stage='backup-'+name+'-compare';f.verify(b);stage='backup-'+name+'-unchanged';await verifyUnchanged(p,f);assert.ok(p.url().startsWith(base));check(0);}finally{await c.close();}}
- stage='damaged-radiation';{const {c,check}=await context();try{const f={locals:[['badge_system_state_v18','TEST damaged JSON']],dbs:[]};const p=await c.newPage();await seed(p,base,f);await p.goto(base+'/LYWU/'+routes.radiation[0]);const b=await downloaded(p,p.locator('#backups button').first());assert.equal(b.format,'radiation-v18-raw-recovery-only');assert.equal(b.raw,'TEST damaged JSON');await verifyUnchanged(p,f);assert.ok(p.url().startsWith(base));check(0);}finally{await c.close();}}
- console.log(JSON.stringify({legacyActualBrowser:'verified',emptyRoutes:6,standaloneEmptyHeld:1,localBackupRoutes:5,corruptRecoveryHeld:1,externalRequests:0,syntheticOnly:true}));
+ for(const [name,[route,target]] of Object.entries(routes)){stage='empty-'+name;const {c,check,close}=await context(target);try{const p=await c.newPage();await p.goto(base+'/LYWU/'+encodeURI(route));await p.waitForURL(target,{timeout:12000});check(1);}finally{await close();}}
+ stage='standalone-empty';{const {c,check,close}=await context(null,true);try{const p=await c.newPage();await p.goto(base+'/LYWU/'+routes.radiation[0]);await p.locator('#current-link[href]').waitFor();assert.equal(await p.locator('#current-link').getAttribute('href'),routes.radiation[1]);assert.ok(p.url().startsWith(base));check(0);}finally{await close();}}
+ for(const [name,f] of Object.entries(fixtures)){stage='backup-'+name+'-seed';const {c,check,close}=await context(null,false,name==='additive');const target=routes[f.route||name];try{const p=await c.newPage();await seed(p,base,f);stage='backup-'+name+'-open';await p.goto(base+'/LYWU/'+target[0]);await p.locator('#current-link[href]').waitFor({timeout:12000});assert.equal(await p.locator('#current-link').getAttribute('href'),target[1]);stage='backup-'+name+'-download';const b=await downloaded(p,p.locator('#backups button').first());stage='backup-'+name+'-compare';f.verify(b);stage='backup-'+name+'-unchanged';await verifyUnchanged(p,f);assert.ok(p.url().startsWith(base));check(0);}finally{await close();}}
+ stage='damaged-radiation';{const {c,check,close}=await context();try{const f={locals:[['badge_system_state_v18','TEST damaged JSON']],dbs:[]};const p=await c.newPage();await seed(p,base,f);await p.goto(base+'/LYWU/'+routes.radiation[0]);const b=await downloaded(p,p.locator('#backups button').first());assert.equal(b.format,'radiation-v18-raw-recovery-only');assert.equal(b.raw,'TEST damaged JSON');await verifyUnchanged(p,f);assert.ok(p.url().startsWith(base));check(0);}finally{await close();}}
+ console.log(JSON.stringify({legacyActualBrowser:'verified',emptyRoutes:6,standaloneEmptyHeld:1,localBackupRoutes:6,corruptRecoveryHeld:1,externalRequests:0,syntheticOnly:true}));
 }catch(e){console.error(JSON.stringify({stage:'legacy-actual-browser-held',firstFailure:stage,error:e.name,detail:String(e.message).split('\n')[0].slice(0,180)}));process.exitCode=1;}finally{await browser?.close();server.closeAllConnections();if(server.listening)await new Promise(r=>server.close(r));}
