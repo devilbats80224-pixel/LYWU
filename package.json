@@ -1,0 +1,12 @@
+{
+  "name": "lywu-portal-checks",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:legacy": "node --test checks/test_legacy*.mjs",
+    "test:browser": "node checks/legacy-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
