@@ -34,6 +34,24 @@ jobs:
             printf '### Failed: actual legacy compatibility browser smoke\nExpected: fixed current links, no automatic navigation with existing data, exact synthetic backups and unchanged storage.\nActual first failure: see closed stage above.\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Actual portal card layout at phone and desktop widths
+        shell: bash
+        env:
+          PORTAL_SCREENSHOTS: ${{ runner.temp }}/portal-layout
+        run: |
+          set -o pipefail
+          node checks/portal-layout-browser.mjs 2>&1 | tee "$RUNNER_TEMP/portal-layout.log" || {
+            printf '### Failed: actual portal layout\nExpected: equal card and title styles, aligned wrapping actions, no horizontal overflow at 280–1280px.\nActual first failing assertion:\n' >> "$GITHUB_STEP_SUMMARY"
+            tail -40 "$RUNNER_TEMP/portal-layout.log" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+      - name: Actual portal layout screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portal-layout
+          path: ${{ runner.temp }}/portal-layout
+          retention-days: 7
+          if-no-files-found: error
   static-site:
     needs: legacy-browser
     if: always()
