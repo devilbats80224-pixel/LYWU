@@ -31,8 +31,8 @@ const config={title:'測試',activeTabId:'synthetic',tabs:[{id:'synthetic',name:
 const additive={machines:[],additives:[],inspections:[],dosingRecords:[{record_id:'TEST',image_id:'TEST-IMAGE'}]};
 const leak={gases:{TEST:{detectors:['SYNTHETIC']}},paper2gas:{},detectors:['SYNTHETIC'],paperCatalog:[],fieldImages:{detectors:{SYNTHETIC:['data:image/png;base64,'+png]}}};
 const fixtures={
- f20:{locals:[['f20_emergency_hub_config_v1',JSON.stringify(config)]],dbs:[{name:'f20_emergency_hub_uploads',store:'uploaded_html_by_tab',key:'synthetic',value:{tabId:'synthetic',uploadedHtml:'<p>TEST ONLY</p>'}}],verify:b=>{assert.equal(b.schema,'f20_emergency_hub_config');assert.equal(b.config.tabs[0].uploadedHtml,'<p>TEST ONLY</p>');assert.equal(b.config.title,'測試');}},
- additive:{locals:[],dbs:[{name:'additive-record-state-db-v1',store:'app_state',key:'state_v1',value:{id:'state_v1',payload:additive}},{name:'additive-record-image-db-v1',store:'images',key:'TEST-IMAGE',value:{id:'TEST-IMAGE',name:'TEST.png',type:'image/png',size:Buffer.from(png,'base64').length},png}],verify:b=>{assert.deepEqual(b.state,additive);assert.equal(b.images[0].dataURL,'data:image/png;base64,'+png);}},
+ f20:{locals:[['f20_emergency_hub_config_v1',JSON.stringify(config)]],dbs:[{name:'f20_emergency_hub_uploads',store:'uploaded_html_by_tab',keyPath:'tabId',key:'synthetic',value:{tabId:'synthetic',uploadedHtml:'<p>TEST ONLY</p>'}}],verify:b=>{assert.equal(b.schema,'f20_emergency_hub_config');assert.equal(b.config.tabs[0].uploadedHtml,'<p>TEST ONLY</p>');assert.equal(b.config.title,'測試');}},
+ additive:{locals:[],dbs:[{name:'additive-record-state-db-v1',store:'app_state',keyPath:'id',key:'state_v1',value:{id:'state_v1',payload:additive}},{name:'additive-record-image-db-v1',store:'images',keyPath:'id',key:'TEST-IMAGE',value:{id:'TEST-IMAGE',name:'TEST.png',type:'image/png',size:Buffer.from(png,'base64').length,created_at:'2026-12-27T00:00:00Z'},png}],verify:b=>{assert.deepEqual(b.state,additive);assert.equal(b.images[0].dataURL,'data:image/png;base64,'+png);}},
  chemical:{locals:[['gas_chemical_workflow_offline_v1',JSON.stringify(chemical)]],dbs:[],verify:b=>assert.deepEqual(b,chemical)},
  radiation:{locals:[['badge_system_state_v18',JSON.stringify(radiation)]],dbs:[],verify:b=>assert.deepEqual(b,radiation)},
  leak:{locals:[['gas_leak_response_page_zoom','115']],dbs:[{name:'gas_leak_response_storage_embedded_json_v2',store:'kv',key:'full_db',value:leak}],verify:b=>{assert.equal(b.type,'gas_leak_response_full_config');assert.equal(b.version,3);assert.deepEqual(b.db,leak);}}
@@ -42,9 +42,9 @@ async function seed(page,base,f){
  await page.evaluate(async({locals,dbs})=>{
   for(const [k,v] of locals)localStorage.setItem(k,v);
   for(const spec of dbs){
-   const db=await new Promise((ok,no)=>{const r=indexedDB.open(spec.name,1);r.onupgradeneeded=()=>r.result.createObjectStore(spec.store);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error('synthetic IDB open '+spec.name+' '+(r.error?.name||'unknown')));});
+   const db=await new Promise((ok,no)=>{const r=indexedDB.open(spec.name,1);r.onupgradeneeded=()=>spec.keyPath?r.result.createObjectStore(spec.store,{keyPath:spec.keyPath}):r.result.createObjectStore(spec.store);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error('synthetic IDB open '+spec.name+' '+(r.error?.name||'unknown')));});
    try{const data=spec.png?{...spec.value,blob:new Blob([Uint8Array.from(atob(spec.png),c=>c.charCodeAt(0))],{type:'image/png'})}:spec.value;
-    await new Promise((ok,no)=>{const t=db.transaction(spec.store,'readwrite'),q=t.objectStore(spec.store).put(data,spec.key);q.onerror=()=>no(Error('synthetic IDB put '+spec.name+' '+(q.error?.name||'unknown')));t.oncomplete=ok;t.onerror=t.onabort=e=>no(Error('synthetic IDB write '+spec.name+' '+e.type+' '+(t.error?.name||'unknown')));});
+    await new Promise((ok,no)=>{const t=db.transaction(spec.store,'readwrite'),store=t.objectStore(spec.store),q=spec.keyPath?store.put(data):store.put(data,spec.key);q.onerror=()=>no(Error('synthetic IDB put '+spec.name+' '+(q.error?.name||'unknown')));t.oncomplete=ok;t.onerror=t.onabort=e=>no(Error('synthetic IDB write '+spec.name+' '+e.type+' '+(t.error?.name||'unknown')));});
    }finally{db.close();}
   }
  },{locals:f.locals,dbs:f.dbs});
@@ -53,7 +53,7 @@ async function verifyUnchanged(page,f){
  const actual=await page.evaluate(async({locals,dbs})=>{
   const out={locals:locals.map(([k])=>[k,localStorage.getItem(k)]),dbs:[]};
   for(const spec of dbs){const db=await new Promise((ok,no)=>{const r=indexedDB.open(spec.name);r.onupgradeneeded=()=>{r.transaction.abort();no(Error('missing database'));};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error('synthetic IDB open '+spec.name+' '+(r.error?.name||'unknown')));});
-   try{const value=await new Promise((ok,no)=>{const t=db.transaction(spec.store,'readonly'),q=t.objectStore(spec.store).get(spec.key);q.onerror=()=>no(Error('synthetic IDB get '+spec.name+' '+(q.error?.name||'unknown')));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=e=>no(Error('synthetic IDB read '+spec.name+' '+e.type+' '+(t.error?.name||'unknown')));});
+   try{const value=await new Promise((ok,no)=>{const t=db.transaction(spec.store,'readonly'),store=t.objectStore(spec.store);if(store.keyPath!==(spec.keyPath||null))throw Error('synthetic IDB schema mismatch');const q=store.get(spec.key);q.onerror=()=>no(Error('synthetic IDB get '+spec.name+' '+(q.error?.name||'unknown')));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=e=>no(Error('synthetic IDB read '+spec.name+' '+e.type+' '+(t.error?.name||'unknown')));});
     if(spec.png){const bytes=Array.from(new Uint8Array(await value.blob.arrayBuffer())),{blob,...meta}=value;out.dbs.push({value:meta,bytes});}else out.dbs.push({value});
    }finally{db.close();}
   }return out;
