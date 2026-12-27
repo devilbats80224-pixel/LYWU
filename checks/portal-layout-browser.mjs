@@ -44,6 +44,15 @@ try {
       return {title:b?.textContent,install:p?.textContent,one:c.querySelectorAll('.mobile-install').length,below:!!q&&q.top>=t.bottom&&q.height>0,inside:!!q&&q.left>=r.left&&q.right<=r.right&&q.bottom<=r.bottom}
     }))
     assert.equal(cardCopy.length,12)
+    const logbook = page.locator('.card').filter({has:page.getByRole('heading',{name:'機台日誌',exact:true})})
+    assert.equal(await logbook.getByRole('link',{name:'開啟APP頁面',exact:true}).getAttribute('href'),'https://machine-logbook-beta.vercel.app/')
+    const logbookGuide=logbook.getByRole('link',{name:'閱讀 SOP（圖文）',exact:true})
+    assert.equal(await logbookGuide.count(),1)
+    assert.equal(await logbookGuide.getAttribute('href'),'https://machine-logbook-beta.vercel.app/sop/')
+    assert.equal(await logbookGuide.isVisible(),true)
+    const translator=page.locator('.card').filter({has:page.getByRole('heading',{name:'翻譯翻譯',exact:true})})
+    assert.equal(await translator.getByRole('link',{name:'閱讀 SOP（圖文）',exact:true}).count(),0)
+
     for(const c of cardCopy)assert.deepEqual(c,{title:'開啟APP頁面',install:expectedMobile,one:1,below:true,inside:true})
     if (width===390&&engine==='ios') {
       const prior = await page.evaluate(() => {
