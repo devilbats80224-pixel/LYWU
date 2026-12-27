@@ -11,7 +11,7 @@
   "theme_color": "#2f6fed",
   "icons": [
     {
-      "src": "./leak-response-icon-v2.png",
+      "src": "https://devilbats80224-pixel.github.io/gas-leak-response-app/leak-response-icon-v2.png",
       "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"

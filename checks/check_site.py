@@ -145,7 +145,7 @@ def main():
                     tmp.write_text("".join(script), encoding="utf-8")
                     checked(["node", "--check", str(tmp)], f"{path}:{line}")
                     counts["inline scripts"] += 1
-            elif source.suffix == ".js":
+            elif source.suffix in (".js", ".mjs"):
                 checked(["node", "--check", path], path)
                 counts["js"] += 1
             elif source.suffix == ".sh":
@@ -159,6 +159,11 @@ def main():
                 for icon in manifest["icons"]:
                     require_ref(path, icon["src"], tracked)
                 counts["manifest"] += 1
+    compatibility_pages = ['照片去背合成助手.html', 'gas-chemical-workflow-app/sop/index.html', 'radiation-armband-v20-app/sop/index.html', 'f20-emergency-info-app/index.html', 'f20-emergency-info-app/index.single.html', 'additive-record-tool/index.html', 'additive-record-tool/index.single.html', 'gas-chemical-workflow-app/index.html', 'gas-chemical-workflow-app/index.single.html', 'radiation-armband-v20-app/index.html', 'radiation-armband-v20-app/index.single.html', 'gas-leak-response-app/index.html', 'gas-leak-response-app/index.single.html']
+    for page in compatibility_pages:
+        if page not in tracked:
+            raise ValueError(f"missing retired compatibility route: {page}")
+        entry_pages.add(page)
     http_smoke(Path.cwd(), entry_pages)
     print("Validated " + ", ".join(f"{count} {kind}" for kind, count in counts.items()))
 

@@ -9,7 +9,34 @@ permissions:
   contents: read
 
 jobs:
+  legacy-browser:
+    name: Actual legacy compatibility backup smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    container:
+      image: mcr.microsoft.com/playwright@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Exact locked browser dependency and available WebKit
+        run: |
+          npm ci --ignore-scripts
+          node -e "const a=require('node:assert/strict');a.equal(require('playwright/package.json').version,'1.58.2');require('node:fs').accessSync(require('playwright').webkit.executablePath())"
+      - name: Actual old-route synthetic backup and readback
+        shell: bash
+        run: |
+          set -o pipefail
+          node checks/legacy-browser.mjs 2>&1 | tee "$RUNNER_TEMP/legacy-browser.log" || {
+            printf '### Failed: actual legacy compatibility browser smoke\nExpected: fixed current links, no automatic navigation with existing data, exact synthetic backups and unchanged storage.\nActual first failure: see closed stage above.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
   static-site:
+    needs: legacy-browser
+    if: always()
     name: Static Pages and PWA checks
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -32,6 +59,14 @@ jobs:
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Legacy local-only migration regression
+        run: |
+          set -o pipefail
+          node --test checks/test_legacy*.mjs 2>&1 | tee "$RUNNER_TEMP/legacy-migration.log" || {
+            printf '### Failed: Legacy migration regression\nExpected: exact synthetic local backup and no destructive automatic transfer.\nActual and first failure:\n' >> "$GITHUB_STEP_SUMMARY"
+            tail -80 "$RUNNER_TEMP/legacy-migration.log" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
       - name: Check deployable bundles
         run: |
           set -o pipefail
@@ -41,3 +76,13 @@ jobs:
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+
+      - name: Require actual legacy compatibility smoke
+        if: always()
+        env:
+          LEGACY_BROWSER_RESULT: ${{ needs.legacy-browser.result }}
+        run: |
+          if [ "$LEGACY_BROWSER_RESULT" != success ]; then
+            printf '### Failed: actual compatibility smoke required\nExpected: success. Actual: %s.\n' "$LEGACY_BROWSER_RESULT" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

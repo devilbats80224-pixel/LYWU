@@ -10,16 +10,18 @@ WORK_TOOLS = [
 ]
 OFFLINE_LINKS = [
     "./gas-detector-app/index.single.html?v=20260308a",
-    "./gas-leak-response-app/index.single.html?v=20260319b",
-    "./照片去背合成助手.html",
+    "https://devilbats80224-pixel.github.io/gas-leak-response-app/index.html",
+    "https://devilbats80224-pixel.github.io/gas-leak-response-app/sop/",
+    "https://devilbats80224-pixel.github.io/photo-cutout-composer/",
+    "https://devilbats80224-pixel.github.io/photo-cutout-composer/sop/",
     "https://devilbats80224-pixel.github.io/f20-emergency-info-app/",
     "https://devilbats80224-pixel.github.io/f20-emergency-info-app/sop/",
     "https://devilbats80224-pixel.github.io/construction-report-organizer/",
     "https://devilbats80224-pixel.github.io/construction-report-organizer/sop/",
-    "./radiation-armband-v20-app/index.single.html?v=20260308a",
-    "./radiation-armband-v20-app/sop/index.html?v=20260509a",
-    "./gas-chemical-workflow-app/index.single.html?v=20260416d",
-    "./gas-chemical-workflow-app/sop/index.html?v=20260417a",
+    "https://devilbats80224-pixel.github.io/radiation-armband-app/",
+    "https://devilbats80224-pixel.github.io/radiation-armband-app/sop/",
+    "https://devilbats80224-pixel.github.io/gas-chemical-workflow/",
+    "https://devilbats80224-pixel.github.io/gas-chemical-workflow/sop/",
     "https://devilbats80224-pixel.github.io/additive-record-tool/",
     "https://devilbats80224-pixel.github.io/additive-record-tool/sop/",
 ]
@@ -95,6 +97,14 @@ class LauncherTest(unittest.TestCase):
         self.assertNotIn("開啟舊版", self.html)
         self.assertNotIn("舊版資料與主畫面轉移", self.html)
         self.assertIn("https://devilbats80224-pixel.github.io/additive-record-tool/sop/", self.page.anchors)
+
+    def test_build_command_cannot_regenerate_retired_apps(self):
+        source = (ROOT / "build_apps.sh").read_text(encoding="utf-8")
+        self.assertIn("checks/check_site.py", source)
+        self.assertNotIn("build_one", source)
+        self.assertNotIn("cp ", source)
+        for path in ("gas-chemical-workflow-app/sop", "radiation-armband-v20-app/sop"):
+            self.assertEqual(sorted(x.name for x in (ROOT / path).iterdir()), ["index.html"])
 
     def test_work_section_links_to_public_root_pages_only(self):
         self.assertEqual(self.page.external, WORK_TOOLS, "launcher must have four exact entry URLs without invites")
