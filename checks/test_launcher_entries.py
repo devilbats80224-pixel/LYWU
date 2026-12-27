@@ -1,3 +1,4 @@
+import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -91,6 +92,15 @@ class LauncherTest(unittest.TestCase):
         self.page = Launcher()
         self.html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.page.feed(self.html)
+
+    def test_each_tool_has_identical_main_button_and_mobile_installation(self):
+        expected = '手機安裝：iOS Safari「分享」→「加入主畫面」；Android Chrome「⋮」→「加到主畫面」或「安裝應用程式」。'
+        cards = re.findall(r'<div class="card-actions">(.*?)</div>\s*(?:<p class="small mobile-install">([^<]*)</p>)?', self.html, flags=re.S)
+        self.assertEqual(len(cards), 12)
+        for i, (actions, instruction) in enumerate(cards, 1):
+            with self.subTest(card=i):
+                self.assertEqual(re.findall(r'<a class="btn" href="[^"]+">([^<]+)</a>', actions), ['開啟APP頁面'])
+                self.assertEqual(instruction, expected)
 
     def test_keeps_existing_links_and_versions(self):
         self.assertEqual(self.page.anchors, OFFLINE_LINKS)
