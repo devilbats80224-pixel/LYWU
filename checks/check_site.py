@@ -131,11 +131,9 @@ def main():
                 for ref in page.refs:
                     require_ref(path, ref, tracked)
                 if path == "index.html":
-                    entry_pages.update(
-                        target for ref in page.refs
-                        if (target := local_ref(path, ref)) is not None and target.endswith(".html")
-                    )
-                    if len(entry_pages) < 2:
+                    if any((target := local_ref(path, ref)) is not None and target.endswith(".html") for ref in page.refs):
+                        raise ValueError("launcher must link only to independent current tools")
+                    if not any(urlsplit(ref).scheme == "https" for ref in page.refs):
                         raise ValueError("main index.html does not link to an app")
                 counts["html"] += 1
                 for line, module, script in page.scripts:
@@ -159,7 +157,7 @@ def main():
                 for icon in manifest["icons"]:
                     require_ref(path, icon["src"], tracked)
                 counts["manifest"] += 1
-    compatibility_pages = ['照片去背合成助手.html', 'gas-chemical-workflow-app/sop/index.html', 'radiation-armband-v20-app/sop/index.html', 'f20-emergency-info-app/index.html', 'f20-emergency-info-app/index.single.html', 'additive-record-tool/index.html', 'additive-record-tool/index.single.html', 'gas-chemical-workflow-app/index.html', 'gas-chemical-workflow-app/index.single.html', 'radiation-armband-v20-app/index.html', 'radiation-armband-v20-app/index.single.html', 'gas-leak-response-app/index.html', 'gas-leak-response-app/index.single.html']
+    compatibility_pages = ['照片去背合成助手.html', 'gas-chemical-workflow-app/sop/index.html', 'radiation-armband-v20-app/sop/index.html', 'f20-emergency-info-app/index.html', 'f20-emergency-info-app/index.single.html', 'additive-record-tool/index.html', 'additive-record-tool/index.single.html', 'gas-chemical-workflow-app/index.html', 'gas-chemical-workflow-app/index.single.html', 'radiation-armband-v20-app/index.html', 'radiation-armband-v20-app/index.single.html', 'gas-leak-response-app/index.html', 'gas-leak-response-app/index.single.html', 'gas-detector-app/index.html', 'gas-detector-app/index.single.html', 'general-count-v4-app/index.html', 'general-count-v4-app/index.single.html', 'general-count-v4-app/sop/index.html']
     for page in compatibility_pages:
         if page not in tracked:
             raise ValueError(f"missing retired compatibility route: {page}")

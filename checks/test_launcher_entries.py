@@ -8,8 +8,10 @@ WORK_TOOLS = [
     "https://machine-logbook-beta.vercel.app/",
     "https://parts-order-log.vercel.app/",
 ]
+WORK_GUIDES = ["https://devilbats80224-pixel.github.io/sop-browser/sop/index.html"]
 OFFLINE_LINKS = [
-    "./gas-detector-app/index.single.html?v=20260308a",
+    "https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html",
+    "https://devilbats80224-pixel.github.io/gas-detector-app/sop/",
     "https://devilbats80224-pixel.github.io/gas-leak-response-app/index.html",
     "https://devilbats80224-pixel.github.io/gas-leak-response-app/sop/",
     "https://devilbats80224-pixel.github.io/photo-cutout-composer/",
@@ -94,6 +96,7 @@ class LauncherTest(unittest.TestCase):
         self.assertEqual(self.page.anchors, OFFLINE_LINKS)
 
     def test_only_current_apps_visible(self):
+        self.assertTrue(all(url.startswith("https://") for url in self.page.anchors))
         self.assertNotIn("開啟舊版", self.html)
         self.assertNotIn("舊版資料與主畫面轉移", self.html)
         self.assertIn("https://devilbats80224-pixel.github.io/additive-record-tool/sop/", self.page.anchors)
@@ -103,11 +106,11 @@ class LauncherTest(unittest.TestCase):
         self.assertIn("checks/check_site.py", source)
         self.assertNotIn("build_one", source)
         self.assertNotIn("cp ", source)
-        for path in ("gas-chemical-workflow-app/sop", "radiation-armband-v20-app/sop"):
+        for path in ("gas-chemical-workflow-app/sop", "radiation-armband-v20-app/sop", "general-count-v4-app/sop"):
             self.assertEqual(sorted(x.name for x in (ROOT / path).iterdir()), ["index.html"])
 
     def test_work_section_links_to_public_root_pages_only(self):
-        self.assertEqual(self.page.external, WORK_TOOLS, "launcher must have four exact entry URLs without invites")
+        self.assertEqual(self.page.external, [WORK_TOOLS[0], *WORK_GUIDES, *WORK_TOOLS[1:]], "launcher must have four exact entry URLs plus only approved guide, without invites")
         self.assertEqual(self.page.embeds, [])
         for text in ("SOP 管理", "翻譯翻譯", "機台日誌", "料件訂單", "需要連線", "既有私有權限"):
             self.assertIn(text, "".join(self.page.labels))
@@ -123,7 +126,7 @@ class LauncherTest(unittest.TestCase):
     def test_readme_matches_launcher_and_documents_installation(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("4 個獨立的工作網頁", readme)
-        for url in WORK_TOOLS:
+        for url in WORK_TOOLS + WORK_GUIDES:
             self.assertIn(url, readme)
         for i, (name, description) in enumerate(OFFLINE_TOOLS, 1):
             self.assertIn(f"| {i} | {name} | {description} |", readme)

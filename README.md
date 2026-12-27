@@ -8,7 +8,7 @@
 
 | 工具 | 用途 |
 | --- | --- |
-| [SOP 管理](https://devilbats80224-pixel.github.io/sop-browser/) | 依資料夾和機型找手冊、搜尋關鍵字，在同一個預覽畫面閱讀或框選翻譯。 |
+| [SOP 管理](https://devilbats80224-pixel.github.io/sop-browser/) | 依資料夾和機型找手冊、搜尋關鍵字，在同一個預覽畫面閱讀或框選翻譯。 [圖文 SOP](https://devilbats80224-pixel.github.io/sop-browser/sop/index.html) |
 | [翻譯翻譯](https://devilbats80224-pixel.github.io/offline-manual-translator/) | 在瀏覽器翻譯手冊，查看原文與譯文、框選局部並匯出。 |
 | [機台日誌](https://machine-logbook-beta.vercel.app/) | 填寫機台處理紀錄、用料和交接，也可查歷史紀錄。共用資料要連線；第一次請使用管理者提供的邀請連結。 |
 | [料件訂單](https://parts-order-log.vercel.app/) | 以料號查料、開單，追蹤交期及到料，並匯入領料單。沿用既有私有權限，入口頁不提供登入或邀請。 |
@@ -17,7 +17,7 @@
 
 | 編號 | 工具 | 用途 | 連結 |
 | --- | --- | --- | --- |
-| 1 | 氣體偵測器查詢 | 依氣體查可用的偵測器與 CLPX 紙帶，也能用紙帶反查對應氣體。 | [開啟工具](./gas-detector-app/index.single.html?v=20260308a) |
+| 1 | 氣體偵測器查詢 | 依氣體查可用的偵測器與 CLPX 紙帶，也能用紙帶反查對應氣體。 | [開啟工具](https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html)、[圖文 SOP](https://devilbats80224-pixel.github.io/gas-detector-app/sop/) |
 | 2 | 氣體洩漏應變 | 查找各種氣體的危害資訊與洩漏應變資料，並管理相關照片與附件。 | [開啟工具](https://devilbats80224-pixel.github.io/gas-leak-response-app/index.html)、[圖文 SOP](https://devilbats80224-pixel.github.io/gas-leak-response-app/sop/) |
 | 3 | 照片去背合成助手 | 可離線載入背景圖與前景圖，做取樣色去背、筆刷修邊、陰影與光色融合後匯出。 | [開啟工具](https://devilbats80224-pixel.github.io/photo-cutout-composer/)、[圖文 SOP](https://devilbats80224-pixel.github.io/photo-cutout-composer/sop/) |
 | 4 | 緊急應變資訊整合系統 | 把應變工具與參考資料集中成分頁，方便依需求切換查找。 | [開啟工具](https://devilbats80224-pixel.github.io/f20-emergency-info-app/)、[圖文 SOP](https://devilbats80224-pixel.github.io/f20-emergency-info-app/sop/) |
@@ -37,5 +37,5 @@
 
 - `index.html` 是入口。GitHub Pages 由 `main` 發布；工作網頁各自在原站維護。
 - 在 Repo 根目錄執行 `./serve_apps.sh 8787` 可開本機測試站。同一 Wi-Fi 的 iPhone 可在 Safari 開啟終端顯示的區網網址。
-- `./build_apps.sh` 僅核對現有入口及相容路徑，不再重建任何舊版 App。氣體偵測器仍保留目前原入口，待獨立版正式驗證；已遷移的工具舊網址僅為本機備份或固定導向，不再重複提供舊版操作介面。
+- `./build_apps.sh` 僅核對現有入口及相容路徑，不再重建任何舊版 App。8 個工具均由各自獨立站點維護；舊網址僅為本機備份或固定導向，不再重複提供舊版操作介面。
 - GitHub Actions 檢查入口、連結、HTML 與離線 App 資產。
