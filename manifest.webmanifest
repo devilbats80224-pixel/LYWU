@@ -1,6 +1,6 @@
 {
-  "name": "WorkHub",
-  "short_name": "WorkHub",
+  "name": "FabHub",
+  "short_name": "FabHub",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -8,7 +8,7 @@
   "background_color": "#eef3f9",
   "theme_color": "#235bab",
   "icons": [
-    {"src":"assets/workhub-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"assets/workhub-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {"src":"assets/fabhub-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"assets/fabhub-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }

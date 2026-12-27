@@ -6,14 +6,14 @@ import { webkit,chromium,devices } from 'playwright'
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
 const manifestText=await readFile(new URL('../manifest.webmanifest',import.meta.url),'utf8')
 const manifest=JSON.parse(manifestText)
-assert.deepEqual([manifest.name,manifest.short_name,manifest.id,manifest.start_url,manifest.scope],['WorkHub','WorkHub','./','./','./'])
+assert.deepEqual([manifest.name,manifest.short_name,manifest.id,manifest.start_url,manifest.scope],['FabHub','FabHub','./','./','./'])
 const icons=new Map()
 for(const size of [180,192,512]){
- const path='assets/workhub-'+size+'.png',bytes=await readFile(new URL('../'+path,import.meta.url))
+ const path='assets/fabhub-'+size+'.png',bytes=await readFile(new URL('../'+path,import.meta.url))
  assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[size,size])
  icons.set(path,bytes)
 }
-assert.deepEqual(manifest.icons.map(x=>[x.src,x.sizes,x.purpose]),[['assets/workhub-192.png','192x192','any'],['assets/workhub-512.png','512x512','any maskable']])
+assert.deepEqual(manifest.icons.map(x=>[x.src,x.sizes,x.purpose]),[['assets/fabhub-192.png','192x192','any'],['assets/fabhub-512.png','512x512','any maskable']])
 const local='https://portal.test/LYWU/'
 const output = process.env.PORTAL_SCREENSHOTS
 if (output) await mkdir(output, {recursive:true})
@@ -31,13 +31,13 @@ try {
       return r.abort()
     })
     await page.goto(local)
-    assert.equal(await page.title(),'WorkHub')
-    assert.equal(await page.locator('h1').innerText(),'WorkHub')
-    assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),'WorkHub')
-    assert.equal(await page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute('content'),'WorkHub')
-    assert.equal(await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),'assets/workhub-180.png')
+    assert.equal(await page.title(),'FabHub')
+    assert.equal(await page.locator('h1').innerText(),'FabHub')
+    assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),'FabHub')
+    assert.equal(await page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute('content'),'FabHub')
+    assert.equal(await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),'assets/fabhub-180.png')
     assert.equal(await page.locator('link[rel="manifest"]').getAttribute('href'),'manifest.webmanifest')
-    assert.equal(await page.evaluate(async()=>{const m=await fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json());return m.name}),'WorkHub')
+    assert.equal(await page.evaluate(async()=>{const m=await fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json());return m.name}),'FabHub')
     assert.equal(await page.getByText('手機安裝：iOS Safari',{exact:false}).count(),7)
     if (width===390&&engine==='ios') {
       const prior = await page.evaluate(() => {
