@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict'
+import { readFile, mkdir } from 'node:fs/promises'
+import { join } from 'node:path'
+import { webkit } from 'playwright'
+
+const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
+const output = process.env.PORTAL_SCREENSHOTS
+if (output) await mkdir(output, {recursive:true})
+const browser = await webkit.launch({headless:true})
+try {
+  for (const width of [280,375,390,430,1280]) {
+    const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1})
+    await page.route('**/*', r=>r.abort())
+    await page.setContent(html)
+    if (width===390) {
+      const prior = await page.evaluate(() => {
+        const wrappers=[...document.querySelectorAll('.card-actions')]
+        for (const wrapper of wrappers) wrapper.replaceWith(...wrapper.childNodes)
+        const style=document.createElement('style')
+        style.textContent='.work-grid .card{margin:0;display:flex;flex-direction:column;align-items:flex-start}.work-grid h3{margin:0;font-size:17px}.btn + .btn{margin-left:8px}'
+        document.head.append(style)
+        const cards=[...document.querySelectorAll('.work-grid .card')]
+        const buttons=cards[0].querySelectorAll('.btn')
+        const a=buttons[0].getBoundingClientRect(),b=buttons[1].getBoundingClientRect()
+        return {stacked:b.y>a.y,offset:b.x-a.x,title:getComputedStyle(cards[0].querySelector('h3')).fontSize,lower:getComputedStyle(document.querySelector('.wrap > .card h2')).fontSize}
+      })
+      assert.deepEqual(prior,{stacked:true,offset:8,title:'17px',lower:'24px'},'RED: former card styles stack and offset guide button')
+      if(output) await page.screenshot({path:join(output,'before-390.png'),fullPage:true})
+      await page.setContent(html)
+    }
+    const actual = await page.evaluate(() => {
+      const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}}
+      const style=(e,props)=>Object.fromEntries(props.map(p=>[p,getComputedStyle(e)[p]]))
+      return {viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,cards:[...document.querySelectorAll('.card')].filter(e=>e.querySelector('.card-actions')).map(card=>{
+        const title=card.querySelector('h2,h3'),desc=card.querySelector('.tool-description'),actions=card.querySelector('.card-actions')
+        return {card:rect(card),padding:style(card,['padding','borderRadius']),title:style(title,['fontSize','fontWeight','lineHeight','margin']),description:style(desc,['fontSize','lineHeight','margin']),actions:rect(actions),gap:style(actions,['columnGap','rowGap','justifyContent','flexWrap']),buttons:[...actions.querySelectorAll('a')].map(a=>({rect:rect(a),style:style(a,['margin','fontSize','fontWeight','lineHeight','padding'])}))}
+      })}
+    })
+    assert.equal(actual.cards.length,12)
+    assert.equal(actual.scroll,actual.viewport,'no horizontal overflow')
+    const first=actual.cards[0]
+    for(const c of actual.cards){
+      assert.equal(c.card.x,first.card.x,'all cards align')
+      assert.equal(c.card.width,first.card.width,'all cards use the same width')
+      for(const prop of ['padding','title','description','gap']) assert.deepEqual(c[prop],first[prop],prop+' uses shared style')
+      for(const b of c.buttons){
+        assert.deepEqual(b.style,first.buttons[0].style,'shared button dimensions / no asymmetric margins')
+        assert(b.rect.x>=c.actions.x && b.rect.right<=c.actions.right+.1,'button fits card')
+      }
+      assert.equal(c.buttons[0].rect.x,c.actions.x,'first action aligned to left')
+      if(c.buttons.length===2){
+        const [a,b]=c.buttons.map(v=>v.rect)
+        if(b.y===a.y) assert.equal(b.x-a.right,8,'horizontal action gap')
+        else {assert.equal(b.x,a.x,'wrapped action aligned left');assert.equal(b.y-a.bottom,8,'vertical action gap')}
+        if(width>=375) assert.equal(b.y,a.y,'paired actions must be side-by-side at normal phone/desktop widths')
+      }
+    }
+    assert.equal(first.title.fontSize,'24px')
+    if(output) await page.screenshot({path:join(output,'after-'+width+'.png'),fullPage:true})
+    console.log('PASS: actual WebKit layout width='+width+' 12 tool cards')
+    await page.close()
+  }
+} finally { await browser.close() }

@@ -11,19 +11,17 @@
     .wrap{max-width:760px;margin:0 auto;padding:18px}
     h1{margin:6px 0 12px;font-size:24px}
     .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
-    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}
-    .btn + .btn{margin-left:8px}
+    .card h2,.card h3{font-size:24px;font-weight:700;line-height:1.25;margin:0 0 8px;}
+    .tool-description{margin:0 0 14px;}
+    .card-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start;}
+    .btn{display:inline-flex;align-items:center;line-height:24px;padding:10px 14px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}
     .btn.secondary{background:#5f7fc8}
     .small{color:var(--sub);font-size:13px;line-height:1.55}
     .work-tools{margin:18px 0 24px}
     .work-tools>h2{font-size:19px;margin:0 0 5px}
     .work-tools>.small{margin-top:0}
-    .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    @media(max-width:480px){.work-grid{grid-template-columns:minmax(0,1fr)}}
-    .work-grid .card{margin:0;display:flex;flex-direction:column;align-items:flex-start}
-    .work-grid h3{margin:0;font-size:17px}
-    .work-grid .small{flex:1;margin:6px 0 12px}
-    .work-grid .btn{line-height:24px}
+    .work-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+    .work-grid .card{margin:0}
     ul{margin:8px 0 0 18px;padding:0}
     li{margin:4px 0}
   </style>
@@ -38,25 +36,33 @@
       <div class="work-grid">
         <article class="card">
           <h3>SOP 管理</h3>
-          <p class="small">依分類找手冊、搜尋關鍵字，直接在預覽中查看與框選翻譯。</p>
-          <a class="btn" href="https://devilbats80224-pixel.github.io/sop-browser/">開啟 SOP 管理</a>
-          <a class="btn secondary" href="https://devilbats80224-pixel.github.io/sop-browser/sop/index.html">閱讀 SOP（圖文）</a>
+          <p class="small tool-description">依分類找手冊、搜尋關鍵字，直接在預覽中查看與框選翻譯。</p>
+          <div class="card-actions">
+            <a class="btn" href="https://devilbats80224-pixel.github.io/sop-browser/">開啟 SOP 管理</a>
+            <a class="btn secondary" href="https://devilbats80224-pixel.github.io/sop-browser/sop/index.html">閱讀 SOP（圖文）</a>
+          </div>
         </article>
         <article class="card">
           <h3>翻譯翻譯</h3>
-          <p class="small">在瀏覽器處理手冊，查看原文對照、框選翻譯及匯出。</p>
-          <a class="btn" href="https://devilbats80224-pixel.github.io/offline-manual-translator/">開啟翻譯翻譯</a>
+          <p class="small tool-description">在瀏覽器處理手冊，查看原文對照、框選翻譯及匯出。</p>
+          <div class="card-actions">
+            <a class="btn" href="https://devilbats80224-pixel.github.io/offline-manual-translator/">開啟翻譯翻譯</a>
+          </div>
         </article>
         <article class="card">
           <h3>機台日誌</h3>
-          <p class="small">填寫機台處理紀錄與交接、查詢舊紀錄。共用資料需要連線，沿用原有邀請權限。</p>
-          <a class="btn" href="https://machine-logbook-beta.vercel.app/">開啟機台日誌</a>
+          <p class="small tool-description">填寫機台處理紀錄與交接、查詢舊紀錄。共用資料需要連線，沿用原有邀請權限。</p>
+          <div class="card-actions">
+            <a class="btn" href="https://machine-logbook-beta.vercel.app/">開啟機台日誌</a>
+          </div>
         </article>
         <article class="card">
           <h3>料件訂單</h3>
-          <p class="small">查料號、開單，追蹤預計交期與到料狀態，也能匯入領料單。需連線並沿用既有私有權限。</p>
-          <a class="btn" href="https://parts-order-log.vercel.app/">開啟料件訂單</a>
-          <a class="btn secondary" href="https://parts-order-log.vercel.app/sop/index.html">閱讀 SOP（圖文）</a>
+          <p class="small tool-description">查料號、開單，追蹤預計交期與到料狀態，也能匯入領料單。需連線並沿用既有私有權限。</p>
+          <div class="card-actions">
+            <a class="btn" href="https://parts-order-log.vercel.app/">開啟料件訂單</a>
+            <a class="btn secondary" href="https://parts-order-log.vercel.app/sop/index.html">閱讀 SOP（圖文）</a>
+          </div>
         </article>
       </div>
     </section>
@@ -64,63 +70,79 @@
     <div class="card">
       <h2>氣體偵測器查詢</h2>
       <p class="small tool-description">依氣體查可用的偵測器與 CLPX 紙帶，也能用紙帶反查對應氣體。</p>
-      <a class="btn" href="https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html">開啟 App 頁面</a>
-      <a class="btn secondary" href="https://devilbats80224-pixel.github.io/gas-detector-app/sop/">閱讀 SOP（圖文）</a>
+      <div class="card-actions">
+        <a class="btn" href="https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html">開啟 App 頁面</a>
+        <a class="btn secondary" href="https://devilbats80224-pixel.github.io/gas-detector-app/sop/">閱讀 SOP（圖文）</a>
+      </div>
       <p class="small">iPhone Safari 開啟後，按「分享」→「加入主畫面」。</p>
     </div>
 
     <div class="card">
       <h2>氣體洩漏應變</h2>
       <p class="small tool-description">查找各種氣體的危害資訊與洩漏應變資料，並管理相關照片與附件。</p>
-      <a class="btn" href="https://devilbats80224-pixel.github.io/gas-leak-response-app/index.html">開啟 App 頁面</a>
-      <a class="btn secondary" href="https://devilbats80224-pixel.github.io/gas-leak-response-app/sop/">閱讀 SOP（圖文）</a>
+      <div class="card-actions">
+        <a class="btn" href="https://devilbats80224-pixel.github.io/gas-leak-response-app/index.html">開啟 App 頁面</a>
+        <a class="btn secondary" href="https://devilbats80224-pixel.github.io/gas-leak-response-app/sop/">閱讀 SOP（圖文）</a>
+      </div>
       <p class="small">iPhone Safari 開啟後，按「分享」→「加入主畫面」。</p>
     </div>
 
     <div class="card">
       <h2>照片去背合成助手</h2>
       <p class="small tool-description">可離線載入背景圖與前景圖，做取樣色去背、筆刷修邊、陰影與光色融合後匯出。</p>
-      <a class="btn" href="https://devilbats80224-pixel.github.io/photo-cutout-composer/">開啟工具</a>
-      <a class="btn secondary" href="https://devilbats80224-pixel.github.io/photo-cutout-composer/sop/">閱讀 SOP（圖文）</a>
+      <div class="card-actions">
+        <a class="btn" href="https://devilbats80224-pixel.github.io/photo-cutout-composer/">開啟工具</a>
+        <a class="btn secondary" href="https://devilbats80224-pixel.github.io/photo-cutout-composer/sop/">閱讀 SOP（圖文）</a>
+      </div>
     </div>
 
     <div class="card">
       <h2>緊急應變資訊整合系統</h2>
       <p class="small tool-description">把應變工具與參考資料集中成分頁，方便依需求切換查找。</p>
-      <a class="btn" href="https://devilbats80224-pixel.github.io/f20-emergency-info-app/">開啟 App 頁面</a>
-      <a class="btn secondary" href="https://devilbats80224-pixel.github.io/f20-emergency-info-app/sop/">閱讀 SOP（圖文）</a>
+      <div class="card-actions">
+        <a class="btn" href="https://devilbats80224-pixel.github.io/f20-emergency-info-app/">開啟 App 頁面</a>
+        <a class="btn secondary" href="https://devilbats80224-pixel.github.io/f20-emergency-info-app/sop/">閱讀 SOP（圖文）</a>
+      </div>
       <p class="small">iPhone Safari 開啟後，按「分享」→「加入主畫面」。</p>
     </div>
 
     <div class="card">
       <h2>施工報表整理</h2>
       <p class="small tool-description">匯入施工資料，依規則分類、核對與修改，再匯出報表及件數統計。</p>
-      <a class="btn" href="https://devilbats80224-pixel.github.io/construction-report-organizer/">開啟 App 頁面</a>
-      <a class="btn secondary" href="https://devilbats80224-pixel.github.io/construction-report-organizer/sop/">閱讀 SOP（圖文）</a>
+      <div class="card-actions">
+        <a class="btn" href="https://devilbats80224-pixel.github.io/construction-report-organizer/">開啟 App 頁面</a>
+        <a class="btn secondary" href="https://devilbats80224-pixel.github.io/construction-report-organizer/sop/">閱讀 SOP（圖文）</a>
+      </div>
       <p class="small">iPhone Safari 開啟後，按「分享」→「加入主畫面」。</p>
     </div>
 
     <div class="card">
       <h2>輻射臂章檢點</h2>
       <p class="small tool-description">記錄輻射臂章的發放與繳回，快速核對未繳回臂章並查詢歷史紀錄。</p>
-      <a class="btn" href="https://devilbats80224-pixel.github.io/radiation-armband-app/">開啟 App 頁面</a>
-      <a class="btn secondary" href="https://devilbats80224-pixel.github.io/radiation-armband-app/sop/">閱讀 SOP（圖文）</a>
+      <div class="card-actions">
+        <a class="btn" href="https://devilbats80224-pixel.github.io/radiation-armband-app/">開啟 App 頁面</a>
+        <a class="btn secondary" href="https://devilbats80224-pixel.github.io/radiation-armband-app/sop/">閱讀 SOP（圖文）</a>
+      </div>
       <p class="small">iPhone Safari 開啟後，按「分享」→「加入主畫面」。</p>
     </div>
 
     <div class="card">
       <h2>送氣／送化作業申請與隔離管理系統</h2>
       <p class="small tool-description">新增送氣或送化申請、記錄隔離點位，並追蹤作業狀態與結束確認。</p>
-      <a class="btn" href="https://devilbats80224-pixel.github.io/gas-chemical-workflow/">開啟 App 頁面</a>
-      <a class="btn secondary" href="https://devilbats80224-pixel.github.io/gas-chemical-workflow/sop/">閱讀 SOP（圖文）</a>
+      <div class="card-actions">
+        <a class="btn" href="https://devilbats80224-pixel.github.io/gas-chemical-workflow/">開啟 App 頁面</a>
+        <a class="btn secondary" href="https://devilbats80224-pixel.github.io/gas-chemical-workflow/sop/">閱讀 SOP（圖文）</a>
+      </div>
       <p class="small">iPhone Safari 開啟後，按「分享」→「加入主畫面」。</p>
     </div>
 
     <div class="card">
       <h2>添加劑紀錄管理</h2>
       <p class="small tool-description">記錄各機台的水位、巡檢結果與加酸批次，方便回查、匯出與備份。</p>
-      <a class="btn" href="https://devilbats80224-pixel.github.io/additive-record-tool/">開啟 App 頁面</a>
-      <a class="btn secondary" href="https://devilbats80224-pixel.github.io/additive-record-tool/sop/">閱讀 SOP（圖文）</a>
+      <div class="card-actions">
+        <a class="btn" href="https://devilbats80224-pixel.github.io/additive-record-tool/">開啟 App 頁面</a>
+        <a class="btn secondary" href="https://devilbats80224-pixel.github.io/additive-record-tool/sop/">閱讀 SOP（圖文）</a>
+      </div>
       <p class="small">iPhone Safari 開啟後，按「分享」→「加入主畫面」。</p>
     </div>
 
