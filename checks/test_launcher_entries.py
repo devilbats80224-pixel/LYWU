@@ -14,16 +14,14 @@ OFFLINE_LINKS = [
     "./照片去背合成助手.html",
     "https://devilbats80224-pixel.github.io/f20-emergency-info-app/",
     "https://devilbats80224-pixel.github.io/f20-emergency-info-app/sop/",
-    "./f20-emergency-info-app/index.single.html?v=20261218b",
     "https://devilbats80224-pixel.github.io/construction-report-organizer/",
     "https://devilbats80224-pixel.github.io/construction-report-organizer/sop/",
-    "./general-count-v4-app/index.single.html?v=20260413b",
     "./radiation-armband-v20-app/index.single.html?v=20260308a",
     "./radiation-armband-v20-app/sop/index.html?v=20260509a",
     "./gas-chemical-workflow-app/index.single.html?v=20260416d",
     "./gas-chemical-workflow-app/sop/index.html?v=20260417a",
     "https://devilbats80224-pixel.github.io/additive-record-tool/",
-    "./additive-record-tool/index.single.html?v=20260425a",
+    "https://devilbats80224-pixel.github.io/additive-record-tool/sop/",
 ]
 
 
@@ -93,10 +91,10 @@ class LauncherTest(unittest.TestCase):
     def test_keeps_existing_links_and_versions(self):
         self.assertEqual(self.page.anchors, OFFLINE_LINKS)
 
-    def test_migration_preserves_legacy_link_and_warns_about_standalone_storage(self):
-        self.assertEqual(self.html.count("舊版資料與主畫面轉移"), 3)
-        self.assertEqual(self.html.count("新安裝的主畫面 App 可能有獨立儲存空間"), 3)
-        self.assertIn("完整 JSON 備份（含圖片）", self.html)
+    def test_only_current_apps_visible(self):
+        self.assertNotIn("開啟舊版", self.html)
+        self.assertNotIn("舊版資料與主畫面轉移", self.html)
+        self.assertIn("https://devilbats80224-pixel.github.io/additive-record-tool/sop/", self.page.anchors)
 
     def test_work_section_links_to_public_root_pages_only(self):
         self.assertEqual(self.page.external, WORK_TOOLS, "launcher must have four exact entry URLs without invites")
