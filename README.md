@@ -35,7 +35,7 @@
 
 ## 維護
 
-- `assets/tool-icons.json` 記錄 12 個工具的原創圖示、精確網址及 180／192／512 像素版本雜湊；512 為可遮罩完整背景圖示。圖示由 `checks/generate_tool_icons.py`（Pillow）產生，入口只載入對應 192 版本。FabHub 自身圖示、manifest 與原有獨立工具資料功能不變。
+- `assets/tool-icons.json` 記錄 12 個工具的精確網址與圖示雜湊：10 個新原創圖示提供 180／192／512 像素版本，512 為可遮罩完整背景圖示；氣體偵測器與氣體洩漏應變完整保留原本 1024 像素公開圖示，不重新繪製。新圖示由 `checks/generate_tool_icons.py`（Pillow）產生，入口載入對應 192 或原始 1024 版本。FabHub 自身圖示、manifest 與原有獨立工具資料功能不變。
 - `index.html` 是入口。GitHub Pages 由 `main` 發布；工作網頁各自在原站維護。
 - 在 Repo 根目錄執行 `./serve_apps.sh 8787` 可開本機測試站。同一 Wi-Fi 的 iPhone 可在 Safari 開啟終端顯示的區網網址。
 - `./build_apps.sh` 僅核對現有入口及相容路徑，不再重建任何舊版 App。8 個工具均由各自獨立站點維護；舊網址僅為本機備份或固定導向，不再重複提供舊版操作介面。

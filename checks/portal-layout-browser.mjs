@@ -14,8 +14,8 @@ for(const size of [180,192,512]){
  assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[size,size]);icons.set(path,bytes)
 }
 for(const entry of Object.values(iconMap)){
- const p=entry.icons['192'].path,b=await readFile(new URL(p,root))
- assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[192,192]);icons.set(p,b)
+ const size=entry.mode==='existing-public-1024'?1024:192,p=entry.icons[String(size)].path,b=await readFile(new URL(p,root))
+ assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[size,size]);icons.set(p,b)
 }
 const local='https://portal.test/LYWU/',output=process.env.PORTAL_SCREENSHOTS
 if(output)await mkdir(output,{recursive:true})
@@ -46,7 +46,7 @@ for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chr
     return {viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,install:rect(document.querySelector('.mobile-install')),
      rows:[...document.querySelectorAll('.card')].map(row=>{
       const img=row.querySelector('.tool-icon'),copy=row.querySelector('.tool-copy'),title=copy.querySelector('h3'),desc=copy.querySelector('p'),links=[...row.querySelectorAll('.card-actions a')]
-      return {id:row.dataset.tool,box:rect(row),icon:rect(img),iconLoaded:img.complete&&img.naturalWidth===192&&img.naturalHeight===192,iconPath:img.getAttribute('src'),radius:parseFloat(getComputedStyle(img).borderTopLeftRadius),copy:rect(copy),title:title.textContent,desc:desc.textContent,clip:title.scrollWidth>title.clientWidth||desc.scrollWidth>desc.clientWidth,
+      return {id:row.dataset.tool,box:rect(row),icon:rect(img),iconLoaded:img.complete&&img.naturalWidth>0,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,iconPath:img.getAttribute('src'),radius:parseFloat(getComputedStyle(img).borderTopLeftRadius),copy:rect(copy),title:title.textContent,desc:desc.textContent,clip:title.scrollWidth>title.clientWidth||desc.scrollWidth>desc.clientWidth,
        links:links.map(a=>({box:rect(a),text:a.textContent,href:a.getAttribute('href'),label:a.getAttribute('aria-label'),color:getComputedStyle(a).color,background:getComputedStyle(a).backgroundColor}))}
      })}
    })
@@ -57,7 +57,7 @@ for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chr
    const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
    for(const r of rows.rows){
     const e=iconMap[r.id];assert.ok(e);assert.equal(r.title,e.name);assert.ok(r.desc.length>10)
-    assert.equal(r.iconLoaded,true);assert.equal(r.iconPath,e.icons['192'].path);assert(r.radius>=12)
+    const size=e.mode==='existing-public-1024'?1024:192;assert.equal(r.iconLoaded,true);assert.deepEqual([r.naturalWidth,r.naturalHeight],[size,size]);assert.equal(r.iconPath,e.icons[String(size)].path);assert(r.radius>=12)
     assert.equal(r.icon.width,r.icon.height);assert(r.icon.width>=56&&r.icon.width<=76)
     assert.equal(r.box.x,first.box.x);assert.equal(r.box.width,first.box.width)
     assert(r.copy.x>=r.icon.right+9);assert(!r.clip,'text cannot clip')

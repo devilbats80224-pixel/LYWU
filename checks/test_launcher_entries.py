@@ -108,7 +108,7 @@ class LauncherTest(unittest.TestCase):
         self.assertNotIn("開啟APP頁面", self.html)
         for key, row in rows:
             with self.subTest(tool=key):
-                self.assertIn(f'src="assets/tools/{key}/icon-192.png"', row)
+                self.assertIn(f'src="assets/tools/{key}/icon-{"1024" if key in ("gas-detector-app","gas-leak-response-app") else "192"}.png"', row)
                 self.assertEqual(re.findall(r'<a class="btn(?: secondary)?" href="[^"]+" aria-label="[^"]+">([^<]+)</a>', row), ['打開','閱讀 SOP'])
                 self.assertNotIn('手機安裝：',row)
 
@@ -121,7 +121,9 @@ class LauncherTest(unittest.TestCase):
             entry=data[key]
             self.assertIn('<h3>'+entry["name"]+'</h3>',row)
             self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"',row),[entry["app"],entry["sop"]])
-            self.assertEqual(set(entry["icons"]),{"180","192","512"})
+            existing=key in ("gas-detector-app","gas-leak-response-app")
+            self.assertEqual(entry["mode"],"existing-public-1024" if existing else "original-vector")
+            self.assertEqual(set(entry["icons"]),{"1024"} if existing else {"180","192","512"})
             for size,meta in entry["icons"].items():
                 raw=(ROOT/meta["path"]).read_bytes()
                 self.assertEqual(raw[:8],b"\x89PNG\r\n\x1a\n")
@@ -130,6 +132,16 @@ class LauncherTest(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(raw).hexdigest(),meta["sha256"])
                 self.assertNotIn(meta["sha256"],seen);seen.add(meta["sha256"])
                 self.assertEqual(meta["purpose"],"any maskable" if size=="512" else "any")
+            if existing:
+                originals={
+                    "gas-detector-app":("8c54a8aa750470ec8ffcc5aa65056377cf8d16b3","site/detector-icon-v2.png","dd4eb8109a3d0e6d26dd740d30897f3541c50f1a240915ad5efadeb76d3b2291"),
+                    "gas-leak-response-app":("538d47e3a19bab0f96d2e2eed53259ee33808993","site/leak-response-icon-v2.png","56eab51a531494236d33f4e1860dce3932500a937593c0ad2f8846ddf8d24c33")}
+                commit,path,digest=originals[key]
+                self.assertEqual(entry["source"],{"repo":key,"commit":commit,"path":path})
+                self.assertEqual(entry["icons"]["1024"]["sha256"],digest)
+                self.assertEqual([p.name for p in (ROOT/"assets/tools"/key).iterdir()],["icon-1024.png"])
+                self.assertNotIn("vector",entry)
+                continue
             svg=ET.parse(ROOT/entry["vector"]).getroot()
             self.assertEqual(svg.attrib["viewBox"],"0 0 100 100")
             # Every foreground stroke/shape fits Android maskable safe circle.

@@ -1,5 +1,5 @@
 {
-  "schema": "fabhub-original-icon-map-v1",
+  "schema": "fabhub-tool-icon-map-v2",
   "tools": {
     "sop-browser": {
       "name": "SOP 管理",
@@ -22,7 +22,8 @@
         }
       },
       "app": "https://devilbats80224-pixel.github.io/sop-browser/",
-      "sop": "https://devilbats80224-pixel.github.io/sop-browser/sop/index.html"
+      "sop": "https://devilbats80224-pixel.github.io/sop-browser/sop/index.html",
+      "mode": "original-vector"
     },
     "offline-manual-translator": {
       "name": "翻譯翻譯",
@@ -45,7 +46,8 @@
         }
       },
       "app": "https://devilbats80224-pixel.github.io/offline-manual-translator/",
-      "sop": "https://devilbats80224-pixel.github.io/offline-manual-translator/sop/"
+      "sop": "https://devilbats80224-pixel.github.io/offline-manual-translator/sop/",
+      "mode": "original-vector"
     },
     "machine-logbook": {
       "name": "機台日誌",
@@ -68,7 +70,8 @@
         }
       },
       "app": "https://machine-logbook-beta.vercel.app/",
-      "sop": "https://machine-logbook-beta.vercel.app/sop/"
+      "sop": "https://machine-logbook-beta.vercel.app/sop/",
+      "mode": "original-vector"
     },
     "parts-order-log": {
       "name": "料件訂單",
@@ -91,53 +94,44 @@
         }
       },
       "app": "https://parts-order-log.vercel.app/",
-      "sop": "https://parts-order-log.vercel.app/sop/index.html"
+      "sop": "https://parts-order-log.vercel.app/sop/index.html",
+      "mode": "original-vector"
     },
     "gas-detector-app": {
       "name": "氣體偵測器查詢",
-      "vector": "assets/tools/gas-detector-app/icon.svg",
       "icons": {
-        "180": {
-          "path": "assets/tools/gas-detector-app/icon-180.png",
-          "sha256": "36d5f1903abf7455e06c613f06a47727c7065e94454a25be9acc4fa7099ba00b",
+        "1024": {
+          "path": "assets/tools/gas-detector-app/icon-1024.png",
+          "sha256": "dd4eb8109a3d0e6d26dd740d30897f3541c50f1a240915ad5efadeb76d3b2291",
           "purpose": "any"
-        },
-        "192": {
-          "path": "assets/tools/gas-detector-app/icon-192.png",
-          "sha256": "b62a9139ddf964d59725dd73c83c9a1dbd23c679b1a95eeed2556721513ffa42",
-          "purpose": "any"
-        },
-        "512": {
-          "path": "assets/tools/gas-detector-app/icon-512.png",
-          "sha256": "c3a38a2919221da18be531e7985afb9b91e7f857662328ecb9cae96d57fbe472",
-          "purpose": "any maskable"
         }
       },
       "app": "https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html",
-      "sop": "https://devilbats80224-pixel.github.io/gas-detector-app/sop/"
+      "sop": "https://devilbats80224-pixel.github.io/gas-detector-app/sop/",
+      "mode": "existing-public-1024",
+      "source": {
+        "repo": "gas-detector-app",
+        "commit": "8c54a8aa750470ec8ffcc5aa65056377cf8d16b3",
+        "path": "site/detector-icon-v2.png"
+      }
     },
     "gas-leak-response-app": {
       "name": "氣體洩漏應變",
-      "vector": "assets/tools/gas-leak-response-app/icon.svg",
       "icons": {
-        "180": {
-          "path": "assets/tools/gas-leak-response-app/icon-180.png",
-          "sha256": "153f867b93b9acfd2b8d23c461b04f2a90a45a56834135ac3293d94aeeea61ab",
+        "1024": {
+          "path": "assets/tools/gas-leak-response-app/icon-1024.png",
+          "sha256": "56eab51a531494236d33f4e1860dce3932500a937593c0ad2f8846ddf8d24c33",
           "purpose": "any"
-        },
-        "192": {
-          "path": "assets/tools/gas-leak-response-app/icon-192.png",
-          "sha256": "e5f58386f9bd6afdc0f7fa83188c32f328b2c3dde9d0e5b26916f0cc8097e75c",
-          "purpose": "any"
-        },
-        "512": {
-          "path": "assets/tools/gas-leak-response-app/icon-512.png",
-          "sha256": "60fc5019271d8f893cca90990d59b51e8aea699a803944efcf45aff49f87d20d",
-          "purpose": "any maskable"
         }
       },
       "app": "https://devilbats80224-pixel.github.io/gas-leak-response-app/index.html",
-      "sop": "https://devilbats80224-pixel.github.io/gas-leak-response-app/sop/"
+      "sop": "https://devilbats80224-pixel.github.io/gas-leak-response-app/sop/",
+      "mode": "existing-public-1024",
+      "source": {
+        "repo": "gas-leak-response-app",
+        "commit": "538d47e3a19bab0f96d2e2eed53259ee33808993",
+        "path": "site/leak-response-icon-v2.png"
+      }
     },
     "photo-cutout-composer": {
       "name": "照片去背合成助手",
@@ -160,7 +154,8 @@
         }
       },
       "app": "https://devilbats80224-pixel.github.io/photo-cutout-composer/",
-      "sop": "https://devilbats80224-pixel.github.io/photo-cutout-composer/sop/"
+      "sop": "https://devilbats80224-pixel.github.io/photo-cutout-composer/sop/",
+      "mode": "original-vector"
     },
     "f20-emergency-info-app": {
       "name": "緊急應變資訊整合系統",
@@ -183,7 +178,8 @@
         }
       },
       "app": "https://devilbats80224-pixel.github.io/f20-emergency-info-app/",
-      "sop": "https://devilbats80224-pixel.github.io/f20-emergency-info-app/sop/"
+      "sop": "https://devilbats80224-pixel.github.io/f20-emergency-info-app/sop/",
+      "mode": "original-vector"
     },
     "construction-report-organizer": {
       "name": "施工報表整理",
@@ -206,7 +202,8 @@
         }
       },
       "app": "https://devilbats80224-pixel.github.io/construction-report-organizer/",
-      "sop": "https://devilbats80224-pixel.github.io/construction-report-organizer/sop/"
+      "sop": "https://devilbats80224-pixel.github.io/construction-report-organizer/sop/",
+      "mode": "original-vector"
     },
     "radiation-armband-app": {
       "name": "輻射臂章檢點",
@@ -229,7 +226,8 @@
         }
       },
       "app": "https://devilbats80224-pixel.github.io/radiation-armband-app/",
-      "sop": "https://devilbats80224-pixel.github.io/radiation-armband-app/sop/"
+      "sop": "https://devilbats80224-pixel.github.io/radiation-armband-app/sop/",
+      "mode": "original-vector"
     },
     "gas-chemical-workflow": {
       "name": "送氣／送化作業申請與隔離管理系統",
@@ -252,7 +250,8 @@
         }
       },
       "app": "https://devilbats80224-pixel.github.io/gas-chemical-workflow/",
-      "sop": "https://devilbats80224-pixel.github.io/gas-chemical-workflow/sop/"
+      "sop": "https://devilbats80224-pixel.github.io/gas-chemical-workflow/sop/",
+      "mode": "original-vector"
     },
     "additive-record-tool": {
       "name": "添加劑紀錄管理",
@@ -275,7 +274,8 @@
         }
       },
       "app": "https://devilbats80224-pixel.github.io/additive-record-tool/",
-      "sop": "https://devilbats80224-pixel.github.io/additive-record-tool/sop/"
+      "sop": "https://devilbats80224-pixel.github.io/additive-record-tool/sop/",
+      "mode": "original-vector"
     }
   }
 }

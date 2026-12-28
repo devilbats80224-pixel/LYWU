@@ -75,17 +75,6 @@ def orders(i):
     i.poly([(47,49),(69,39),(69,62),(47,72)],None,WHITE,3.5)
     i.line([(36,34),(58,44)],"#7b409d",3)
     i.circle(69,65,11,"#6f3997",MINT,3.5);i.check(62,65,.75)
-def detector(i):
-    i.rect(34,27,31,49,8,WHITE);i.rect(40,34,19,15,3,"#176963")
-    i.line([(43,43),(47,40),(51,44),(55,38)],MINT,2.5)
-    for x in (43,50,57):i.circle(x,57,2.3,"#176963")
-    i.circle(49.5,68,3,"#176963");i.line([(49,26),(49,23)],MINT,4)
-    i.curve([(69,35),(78,39),(78,47),(69,51)],MINT,3);i.curve([(72,28),(84,36),(84,52),(72,58)],MINT,2.6)
-def leak(i):
-    i.poly([(50,26),(76,69),(24,69)],None,WHITE,4)
-    i.line([(50,40),(50,51)],GOLD,5);i.circle(50,60,2.7,GOLD)
-    i.curve([(27,75),(36,69),(43,80),(52,75)],WHITE,3)
-    i.curve([(53,75),(61,69),(68,80),(77,75)],WHITE,3)
 def photo(i):
     i.rect(25,28,44,38,6,None,WHITE,3.5)
     i.circle(37,39,4,GOLD);i.poly([(29,59),(40,48),(48,55),(57,45),(64,54),(64,62),(29,62)],MINT)
@@ -134,8 +123,6 @@ TOOLS=[
  ("offline-manual-translator","翻譯翻譯","#326fcb","#2156a5",translate),
  ("machine-logbook","機台日誌","#6a78d4","#39408b",logbook),
  ("parts-order-log","料件訂單","#b36ac4","#71379d",orders),
- ("gas-detector-app","氣體偵測器查詢","#269d90","#176963",detector),
- ("gas-leak-response-app","氣體洩漏應變","#e98249","#b74332",leak),
  ("photo-cutout-composer","照片去背合成助手","#b76bcc","#7747a5",photo),
  ("f20-emergency-info-app","緊急應變資訊整合系統","#e85d67","#b02c4a",beacon),
  ("construction-report-organizer","施工報表整理","#4a9cc8","#285d90",construction),
@@ -155,6 +142,11 @@ def main(root):
         for size in (180,192,512):
             p=folder/f"icon-{size}.png";icon.im.convert("RGB").resize((size,size),Image.Resampling.LANCZOS).save(p,optimize=True)
             files[str(size)]={"path":str(p.relative_to(root)),"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"purpose":"any maskable" if size==512 else "any"}
-        out[key]={"name":name,"vector":str(svg.relative_to(root)),"icons":files,"app":LINKS[key][0],"sop":LINKS[key][1]}
-    (root/"assets"/"tool-icons.json").write_text(json.dumps({"schema":"fabhub-original-icon-map-v1","tools":out},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        out[key]={"name":name,"vector":str(svg.relative_to(root)),"icons":files,"app":LINKS[key][0],"sop":LINKS[key][1],"mode":"original-vector"}
+    existing={'gas-detector-app': {'name': '氣體偵測器查詢', 'icons': {'1024': {'path': 'assets/tools/gas-detector-app/icon-1024.png', 'sha256': 'dd4eb8109a3d0e6d26dd740d30897f3541c50f1a240915ad5efadeb76d3b2291', 'purpose': 'any'}}, 'app': 'https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html', 'sop': 'https://devilbats80224-pixel.github.io/gas-detector-app/sop/', 'mode': 'existing-public-1024', 'source': {'repo': 'gas-detector-app', 'commit': '8c54a8aa750470ec8ffcc5aa65056377cf8d16b3', 'path': 'site/detector-icon-v2.png'}}, 'gas-leak-response-app': {'name': '氣體洩漏應變', 'icons': {'1024': {'path': 'assets/tools/gas-leak-response-app/icon-1024.png', 'sha256': '56eab51a531494236d33f4e1860dce3932500a937593c0ad2f8846ddf8d24c33', 'purpose': 'any'}}, 'app': 'https://devilbats80224-pixel.github.io/gas-leak-response-app/index.html', 'sop': 'https://devilbats80224-pixel.github.io/gas-leak-response-app/sop/', 'mode': 'existing-public-1024', 'source': {'repo': 'gas-leak-response-app', 'commit': '538d47e3a19bab0f96d2e2eed53259ee33808993', 'path': 'site/leak-response-icon-v2.png'}}}
+    for key,entry in existing.items():
+        icon=entry["icons"]["1024"];raw=(root/icon["path"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=icon["sha256"]:raise ValueError("Existing original icon bytes changed: "+key)
+        out[key]=entry
+    (root/"assets"/"tool-icons.json").write_text(json.dumps({"schema":"fabhub-tool-icon-map-v2","tools":{k:out[k] for k in LINKS}},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__":main(Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parent.parent)
