@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="bg" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#e85d67"/><stop offset="1" stop-color="#b02c4a"/></linearGradient></defs>
+<rect width="100" height="100" fill="url(#bg)"/>
+<circle cx="50" cy="48" r="34" fill="#ffffff" stroke="none" stroke-width="1" opacity="0.10980"/>
+<rect x="30" y="58" width="40" height="12" rx="4" fill="#f8fcff" stroke="none" stroke-width="4"/>
+<polyline points="35.0,57.0 35.152,54.125 35.59,51.5 36.289,49.125 37.222,47.0 38.364,45.125 39.688,43.5 41.168,42.125 42.778,41.0 44.492,40.125 46.285,39.5 48.129,39.125 50.0,39.0 51.871,39.125 53.715,39.5 55.508,40.125 57.222,41.0 58.832,42.125 60.312,43.5 61.636,45.125 62.778,47.0 63.711,49.125 64.41,51.5 64.848,54.125 65.0,57.0" fill="none" stroke="#f8fcff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="50,29 50,23" fill="none" stroke="#ffe3a0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="33,34 28,28" fill="none" stroke="#ffe3a0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="67,34 72,28" fill="none" stroke="#ffe3a0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="27,47 23,47" fill="none" stroke="#ffe3a0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="73,47 77,47" fill="none" stroke="#ffe3a0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="46,51 51,45 55,49" fill="none" stroke="#ffe3a0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
