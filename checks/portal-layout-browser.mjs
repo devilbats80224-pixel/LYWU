@@ -35,6 +35,10 @@ for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chr
    })
    await page.goto(local,{waitUntil:'load'})
    assert.equal(await page.title(),'FabHub');assert.equal(await page.locator('h1').innerText(),'FabHub')
+   assert.equal(await page.locator('.tool-list').count(),1,'one unified visible list')
+   assert.equal(await page.locator('.tool-list > .card').count(),12,'all twelve tools in the same list')
+   assert.equal(await page.locator('.section-title').allTextContents().then(x=>x.join('')),'工具網頁')
+
    assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),'FabHub')
    assert.equal(await page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute('content'),'FabHub')
    assert.equal(await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),'assets/fabhub-180.png')

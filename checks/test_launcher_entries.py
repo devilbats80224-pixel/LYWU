@@ -63,8 +63,8 @@ class Launcher(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "section" and attrs.get("id") == "work-tools":
-            self.active = True
+        if tag == "li" and "card" in attrs.get("class", "").split():
+            self.active = attrs.get("data-tool") in {"sop-browser", "offline-manual-translator", "machine-logbook", "parts-order-log"}
         if not self.active and (tag == "h3" or (tag == "h2" and attrs.get("id") == "offline-note-title") or (tag == "p" and "tool-description" in attrs.get("class", "").split())):
             self.capture = tag
             self.captured = []
@@ -82,7 +82,7 @@ class Launcher(HTMLParser):
             elif tag == "p":
                 self.tool_descriptions.append(value)
             self.capture = None
-        if self.active and tag == "section":
+        if self.active and tag == "li":
             self.active = False
 
     def handle_data(self, data):
@@ -97,6 +97,12 @@ class LauncherTest(unittest.TestCase):
         self.page = Launcher()
         self.html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.page.feed(self.html)
+
+    def test_one_unified_tool_list(self):
+        self.assertEqual(self.html.count('class="tool-list"'), 1)
+        self.assertIn('>工具網頁</h2>', self.html)
+        self.assertNotIn('>獨立工具</h2>', self.html)
+        self.assertNotIn('>工作網頁</h2>', self.html)
 
     def test_every_tool_has_compact_icon_pair_and_one_global_install_instruction(self):
         expected = '手機安裝：iOS Safari「分享」→「加入主畫面」；Android Chrome「⋮」→「加到主畫面」或「安裝應用程式」。'
@@ -193,7 +199,7 @@ class LauncherTest(unittest.TestCase):
 
     def test_readme_matches_launcher_and_documents_installation(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("4 個獨立的工作網頁", readme)
+        self.assertIn("12 個工具網頁", readme)
         for url in WORK_TOOLS + list(WORK_GUIDES.values()):
             self.assertIn(url, readme)
         for i, (name, description) in enumerate(OFFLINE_TOOLS, 1):
