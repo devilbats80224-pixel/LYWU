@@ -9,7 +9,7 @@ WORK_TOOLS = [
     "https://machine-logbook-beta.vercel.app/",
     "https://parts-order-log.vercel.app/",
 ]
-WORK_GUIDES = {WORK_TOOLS[0]: "https://devilbats80224-pixel.github.io/sop-browser/sop/index.html", WORK_TOOLS[2]: "https://machine-logbook-beta.vercel.app/sop/", WORK_TOOLS[3]: "https://parts-order-log.vercel.app/sop/index.html"}
+WORK_GUIDES = {WORK_TOOLS[0]: "https://devilbats80224-pixel.github.io/sop-browser/sop/index.html", WORK_TOOLS[1]: "https://devilbats80224-pixel.github.io/offline-manual-translator/sop/", WORK_TOOLS[2]: "https://machine-logbook-beta.vercel.app/sop/", WORK_TOOLS[3]: "https://parts-order-log.vercel.app/sop/index.html"}
 OFFLINE_LINKS = [
     "https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html",
     "https://devilbats80224-pixel.github.io/gas-detector-app/sop/",

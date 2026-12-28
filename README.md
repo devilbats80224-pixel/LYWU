@@ -9,7 +9,7 @@
 | 工具 | 用途 |
 | --- | --- |
 | [SOP 管理](https://devilbats80224-pixel.github.io/sop-browser/) | 依資料夾和機型找手冊、搜尋關鍵字，在同一個預覽畫面閱讀或框選翻譯。 [圖文 SOP](https://devilbats80224-pixel.github.io/sop-browser/sop/index.html) |
-| [翻譯翻譯](https://devilbats80224-pixel.github.io/offline-manual-translator/) | 在瀏覽器翻譯手冊，查看原文與譯文、框選局部並匯出。 |
+| [翻譯翻譯](https://devilbats80224-pixel.github.io/offline-manual-translator/) | 在瀏覽器翻譯手冊，查看原文與譯文、框選局部並匯出。 [圖文 SOP](https://devilbats80224-pixel.github.io/offline-manual-translator/sop/) |
 | [機台日誌](https://machine-logbook-beta.vercel.app/) | 填寫機台處理紀錄、用料和交接，也可查歷史紀錄。共用資料要連線；第一次請使用管理者提供的邀請連結。 [圖文 SOP](https://machine-logbook-beta.vercel.app/sop/) |
 | [料件訂單](https://parts-order-log.vercel.app/) | 以料號查料、開單，追蹤交期及到料，並匯入領料單。沿用既有私有權限，入口頁不提供登入或邀請。 [圖文 SOP](https://parts-order-log.vercel.app/sop/index.html) |
 
