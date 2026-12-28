@@ -51,7 +51,12 @@ try {
     assert.equal(await logbookGuide.getAttribute('href'),'https://machine-logbook-beta.vercel.app/sop/')
     assert.equal(await logbookGuide.isVisible(),true)
     const translator=page.locator('.card').filter({has:page.getByRole('heading',{name:'翻譯翻譯',exact:true})})
-    assert.equal(await translator.getByRole('link',{name:'閱讀 SOP（圖文）',exact:true}).count(),0)
+    assert.equal(await translator.getByRole('link',{name:'開啟APP頁面',exact:true}).getAttribute('href'),'https://devilbats80224-pixel.github.io/offline-manual-translator/')
+    const translatorGuide=translator.getByRole('link',{name:'閱讀 SOP（圖文）',exact:true})
+    assert.equal(await translatorGuide.count(),1)
+    assert.equal(await translatorGuide.getAttribute('href'),'https://devilbats80224-pixel.github.io/offline-manual-translator/sop/')
+    assert.equal(await translatorGuide.isVisible(),true)
+    assert.equal(await page.getByRole('link',{name:'閱讀 SOP（圖文）',exact:true}).count(),12)
 
     for(const c of cardCopy)assert.deepEqual(c,{title:'開啟APP頁面',install:expectedMobile,one:1,below:true,inside:true})
     if (width===390&&engine==='ios') {
