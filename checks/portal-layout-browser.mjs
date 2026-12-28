@@ -23,7 +23,7 @@ const install='手機安裝：iOS Safari「分享」→「加入主畫面」；A
 for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chromium,'Pixel 7']]){
  const browser=await launcher.launch({headless:true})
  try{
-  for(const width of [280,320,375,390,430,1280]){
+  for(const width of [280,320,375,390,430,768,1280]){
    const page=await browser.newPage({...(width<700?devices[device]:{}),viewport:{width,height:900},deviceScaleFactor:1})
    await page.route('**/*',r=>{
     const url=r.request().url()
@@ -47,12 +47,14 @@ for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chr
      rows:[...document.querySelectorAll('.card')].map(row=>{
       const img=row.querySelector('.tool-icon'),copy=row.querySelector('.tool-copy'),title=copy.querySelector('h3'),desc=copy.querySelector('p'),links=[...row.querySelectorAll('.card-actions a')]
       return {id:row.dataset.tool,box:rect(row),icon:rect(img),iconLoaded:img.complete&&img.naturalWidth===192&&img.naturalHeight===192,iconPath:img.getAttribute('src'),radius:parseFloat(getComputedStyle(img).borderTopLeftRadius),copy:rect(copy),title:title.textContent,desc:desc.textContent,clip:title.scrollWidth>title.clientWidth||desc.scrollWidth>desc.clientWidth,
-       links:links.map(a=>({box:rect(a),text:a.textContent,href:a.getAttribute('href'),label:a.getAttribute('aria-label'),color:getComputedStyle(a).color}))}
+       links:links.map(a=>({box:rect(a),text:a.textContent,href:a.getAttribute('href'),label:a.getAttribute('aria-label'),color:getComputedStyle(a).color,background:getComputedStyle(a).backgroundColor}))}
      })}
    })
    assert.equal(rows.scroll,rows.viewport,'no document horizontal overflow')
    assert.equal(rows.rows.length,12);assert(rows.install.bottom<rows.rows[0].box.y,'single phone note before all tools')
    const first=rows.rows[0]
+   const luminance=c=>{const parts=c.match(/\d+(?:\.\d+)?/g).slice(0,3).map(x=>Number(x)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*parts[0]+.7152*parts[1]+.0722*parts[2]}
+   const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
    for(const r of rows.rows){
     const e=iconMap[r.id];assert.ok(e);assert.equal(r.title,e.name);assert.ok(r.desc.length>10)
     assert.equal(r.iconLoaded,true);assert.equal(r.iconPath,e.icons['192'].path);assert(r.radius>=12)
@@ -61,7 +63,7 @@ for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chr
     assert(r.copy.x>=r.icon.right+9);assert(!r.clip,'text cannot clip')
     assert.deepEqual(r.links.map(a=>[a.text,a.href]),[['打開',e.app],['閱讀 SOP',e.sop]])
     assert.equal(r.links[0].label,'打開 '+e.name);assert.equal(r.links[1].label,'閱讀 SOP：'+e.name)
-    for(const a of r.links){assert(a.box.width>=44&&a.box.height>=44,'accessible touch target');assert(a.box.x>=r.box.x-.1&&a.box.right<=r.box.right+.1&&a.box.bottom<=r.box.bottom+.1)}
+    for(const a of r.links){assert(contrast(a.color,a.background)>=4.5,'accessible action text contrast');assert(a.box.width>=44&&a.box.height>=44,'accessible touch target');assert(a.box.x>=r.box.x-.1&&a.box.right<=r.box.right+.1&&a.box.bottom<=r.box.bottom+.1)}
     const [a,b]=r.links.map(x=>x.box)
     if(width<340){assert(a.x>=r.copy.x-.1&&a.y>=r.copy.bottom);assert(b.x>=a.right||b.y>=a.bottom)}
     else {assert(a.x>=r.copy.right+9);assert(b.x>=r.copy.right+9);if(width<=620)assert(b.y>=a.bottom+3);else assert(b.x>=a.right+7)}
