@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="bg" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#e98249"/><stop offset="1" stop-color="#b74332"/></linearGradient></defs>
+<rect width="100" height="100" fill="url(#bg)"/>
+<circle cx="50" cy="48" r="34" fill="#ffffff" stroke="none" stroke-width="1" opacity="0.10980"/>
+<polygon points="50,26 76,69 24,69" fill="none"/>
+<polyline points="50,26 76,69 24,69 50,26" fill="none" stroke="#f8fcff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="50,40 50,51" fill="none" stroke="#ffe3a0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="50" cy="60" r="2.7" fill="#ffe3a0" stroke="none" stroke-width="4" opacity="1.00000"/>
+<polyline points="27.0,75.0 28.115,74.336 29.211,73.835 30.289,73.482 31.352,73.264 32.401,73.165 33.438,73.172 34.464,73.27 35.481,73.444 36.492,73.682 37.498,73.967 38.5,74.286 39.5,74.625 40.5,74.969 41.502,75.304 42.508,75.615 43.519,75.889 44.536,76.11 45.562,76.266 46.599,76.34 47.648,76.319 48.711,76.189 49.789,75.936 50.885,75.544 52.0,75.0" fill="none" stroke="#f8fcff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="53.0,75.0 53.995,74.336 54.981,73.835 55.959,73.482 56.931,73.264 57.897,73.165 58.859,73.172 59.819,73.27 60.778,73.444 61.736,73.682 62.696,73.967 63.659,74.286 64.625,74.625 65.597,74.969 66.575,75.304 67.561,75.615 68.556,75.889 69.561,76.11 70.578,76.266 71.608,76.34 72.653,76.319 73.713,76.189 74.79,75.936 75.885,75.544 77.0,75.0" fill="none" stroke="#f8fcff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>

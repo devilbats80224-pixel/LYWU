@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="bg" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#387bd6"/><stop offset="1" stop-color="#2549a2"/></linearGradient></defs>
+<rect width="100" height="100" fill="url(#bg)"/>
+<circle cx="50" cy="48" r="34" fill="#ffffff" stroke="none" stroke-width="1" opacity="0.10980"/>
+<polygon points="25,30 38,27 50,32 62,27 75,30 75,67 61,64 50,69 38,64 25,67" fill="none"/>
+<polyline points="25,30 38,27 50,32 62,27 75,30 75,67 61,64 50,69 38,64 25,67 25,30" fill="none" stroke="#f8fcff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="50,33 50,69" fill="none" stroke="#f8fcff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="31,40 42,39" fill="none" stroke="#b9f4f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="31,49 42,48" fill="none" stroke="#b9f4f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="65" cy="48" r="8" fill="none" stroke="#b9f4f1" stroke-width="3.5" opacity="1.00000"/>
+<polyline points="70,54 77,61" fill="none" stroke="#b9f4f1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
