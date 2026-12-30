@@ -2,13 +2,14 @@
 
 [開啟入口頁](https://devilbats80224-pixel.github.io/LYWU/)
 
-這個 Repo 是常用工具的入口：統一列出 12 個工具網頁；每個工具均有獨立圖文 SOP。它不是共用資料庫，也不會替工作網頁登入或授權。
+這個 Repo 是常用工具的入口：統一列出 13 個工具網頁；每個工具均有獨立圖文 SOP。它不是共用資料庫，也不會替工作網頁登入或授權。
 
 ## 工具網頁
 
 | 工具 | 用途 |
 | --- | --- |
 | [SOP 管理](https://devilbats80224-pixel.github.io/sop-browser/) | 依資料夾和機型找手冊、搜尋關鍵字，在同一個預覽畫面閱讀或框選翻譯。 [圖文 SOP](https://devilbats80224-pixel.github.io/sop-browser/sop/index.html) |
+| [SOP 製作器](https://devilbats80224-pixel.github.io/sop-maker/) | 加入截圖、畫紅框與步驟說明，快速編輯、排序及匯出圖文 SOP。 [圖文 SOP](https://devilbats80224-pixel.github.io/sop-maker/sop/) |
 | [翻譯翻譯](https://devilbats80224-pixel.github.io/offline-manual-translator/) | 在瀏覽器翻譯手冊，查看原文與譯文、框選局部並匯出。 [圖文 SOP](https://devilbats80224-pixel.github.io/offline-manual-translator/sop/) |
 | [機台日誌](https://machine-logbook-beta.vercel.app/) | 填寫機台處理紀錄、用料和交接，也可查歷史紀錄。共用資料要連線；第一次請使用管理者提供的邀請連結。 [圖文 SOP](https://machine-logbook-beta.vercel.app/sop/) |
 | [料件訂單](https://parts-order-log.vercel.app/) | 以料號查料、開單，追蹤交期及到料，並匯入領料單。沿用既有私有權限，入口頁不提供登入或邀請。 [圖文 SOP](https://parts-order-log.vercel.app/sop/index.html) |
@@ -35,8 +36,8 @@
 
 ## 維護
 
-- `assets/tool-icons.json` 記錄 12 個工具的精確網址與圖示雜湊：10 個新原創圖示提供 180／192／512 像素版本，512 為可遮罩完整背景圖示；氣體偵測器與氣體洩漏應變完整保留原本 1024 像素公開圖示，不重新繪製。新圖示由 `checks/generate_tool_icons.py`（Pillow）產生，入口載入對應 192 或原始 1024 版本。FabHub 自身圖示、manifest 與原有獨立工具資料功能不變。
+- `assets/tool-icons.json` 記錄 13 個工具的精確網址與圖示雜湊：11 個新原創圖示提供 180／192／512 像素版本，512 為可遮罩完整背景圖示；氣體偵測器與氣體洩漏應變完整保留原本 1024 像素公開圖示，不重新繪製。新圖示由 `checks/generate_tool_icons.py`（Pillow）產生，入口載入對應 192 或原始 1024 版本。FabHub 自身圖示、manifest 與原有獨立工具資料功能不變。
 - `index.html` 是入口。GitHub Pages 由 `main` 發布；工作網頁各自在原站維護。
 - 在 Repo 根目錄執行 `./serve_apps.sh 8787` 可開本機測試站。同一 Wi-Fi 的 iPhone 可在 Safari 開啟終端顯示的區網網址。
-- `./build_apps.sh` 僅核對現有入口及相容路徑，不再重建任何舊版 App。12 個工具均由各自原站維護；舊網址僅為本機備份或固定導向，不再重複提供舊版操作介面。
+- `./build_apps.sh` 僅核對現有入口及相容路徑，不再重建任何舊版 App。13 個工具均由各自原站維護；舊網址僅為本機備份或固定導向，不再重複提供舊版操作介面。
 - GitHub Actions 檢查入口、連結、HTML 與離線 App 資產。

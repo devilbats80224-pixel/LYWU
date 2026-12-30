@@ -36,7 +36,7 @@ for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chr
    await page.goto(local,{waitUntil:'load'})
    assert.equal(await page.title(),'FabHub');assert.equal(await page.locator('h1').innerText(),'FabHub')
    assert.equal(await page.locator('.tool-list').count(),1,'one unified visible list')
-   assert.equal(await page.locator('.tool-list > .card').count(),12,'all twelve tools in the same list')
+   assert.equal(await page.locator('.tool-list > .card').count(),13,'all thirteen tools in the same list')
    assert.equal(await page.locator('.section-title').allTextContents().then(x=>x.join('')),'工具網頁')
 
    assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),'FabHub')
@@ -44,7 +44,7 @@ for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chr
    assert.equal(await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),'assets/fabhub-180.png')
    assert.equal(await page.evaluate(async()=>{const m=await fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json());return m.name}),'FabHub')
    assert.equal(await page.locator('.mobile-install').count(),1);assert.equal(await page.locator('.mobile-install').innerText(),install)
-   assert.equal(await page.locator('.card').count(),12)
+   assert.equal(await page.locator('.card').count(),13)
    const rows=await page.evaluate(()=>{
     const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}}
     return {viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,install:rect(document.querySelector('.mobile-install')),
@@ -55,7 +55,7 @@ for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chr
      })}
    })
    assert.equal(rows.scroll,rows.viewport,'no document horizontal overflow')
-   assert.equal(rows.rows.length,12);assert(rows.install.bottom<rows.rows[0].box.y,'single phone note before all tools')
+   assert.equal(rows.rows.length,13);assert(rows.install.bottom<rows.rows[0].box.y,'single phone note before all tools')
    const first=rows.rows[0]
    const luminance=c=>{const parts=c.match(/\d+(?:\.\d+)?/g).slice(0,3).map(x=>Number(x)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*parts[0]+.7152*parts[1]+.0722*parts[2]}
    const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
@@ -73,7 +73,7 @@ for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chr
     else {assert(a.x>=r.copy.right+9);assert(b.x>=r.copy.right+9);if(width<=620)assert(b.y>=a.bottom+3);else assert(b.x>=a.right+7)}
    }
    if(output)await page.screenshot({path:join(output,'after-'+engine+'-'+width+'.png'),fullPage:true})
-   console.log('PASS: actual '+engine+' width='+width+' 12 loaded distinct tool icons, exact URLs, compact accessible actions')
+   console.log('PASS: actual '+engine+' width='+width+' 13 loaded distinct tool icons, exact URLs, compact accessible actions')
    await page.close()
   }
  }finally{await browser.close()}
