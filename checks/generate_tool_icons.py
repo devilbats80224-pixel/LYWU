@@ -132,6 +132,8 @@ TOOLS=[
 ]
 LINKS={'sop-browser': ('https://devilbats80224-pixel.github.io/sop-browser/', 'https://devilbats80224-pixel.github.io/sop-browser/sop/index.html'), 'offline-manual-translator': ('https://devilbats80224-pixel.github.io/offline-manual-translator/', 'https://devilbats80224-pixel.github.io/offline-manual-translator/sop/'), 'machine-logbook': ('https://machine-logbook-beta.vercel.app/', 'https://machine-logbook-beta.vercel.app/sop/'), 'parts-order-log': ('https://parts-order-log.vercel.app/', 'https://parts-order-log.vercel.app/sop/index.html'), 'gas-detector-app': ('https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html', 'https://devilbats80224-pixel.github.io/gas-detector-app/sop/'), 'gas-leak-response-app': ('https://devilbats80224-pixel.github.io/gas-leak-response-app/index.html', 'https://devilbats80224-pixel.github.io/gas-leak-response-app/sop/'), 'photo-cutout-composer': ('https://devilbats80224-pixel.github.io/photo-cutout-composer/', 'https://devilbats80224-pixel.github.io/photo-cutout-composer/sop/'), 'f20-emergency-info-app': ('https://devilbats80224-pixel.github.io/f20-emergency-info-app/', 'https://devilbats80224-pixel.github.io/f20-emergency-info-app/sop/'), 'construction-report-organizer': ('https://devilbats80224-pixel.github.io/construction-report-organizer/', 'https://devilbats80224-pixel.github.io/construction-report-organizer/sop/'), 'radiation-armband-app': ('https://devilbats80224-pixel.github.io/radiation-armband-app/', 'https://devilbats80224-pixel.github.io/radiation-armband-app/sop/'), 'gas-chemical-workflow': ('https://devilbats80224-pixel.github.io/gas-chemical-workflow/', 'https://devilbats80224-pixel.github.io/gas-chemical-workflow/sop/'), 'additive-record-tool': ('https://devilbats80224-pixel.github.io/additive-record-tool/', 'https://devilbats80224-pixel.github.io/additive-record-tool/sop/')}
 
+LINKS=dict(list(LINKS.items())[:1]+[("sop-maker",("https://devilbats80224-pixel.github.io/sop-maker/","https://devilbats80224-pixel.github.io/sop-maker/sop/"))]+list(LINKS.items())[1:])
+
 def main(root):
     dest=root/"assets"/"tools";dest.mkdir(parents=True,exist_ok=True)
     out={}
@@ -148,5 +150,11 @@ def main(root):
         icon=entry["icons"]["1024"];raw=(root/icon["path"]).read_bytes()
         if hashlib.sha256(raw).hexdigest()!=icon["sha256"]:raise ValueError("Existing original icon bytes changed: "+key)
         out[key]=entry
+    # The maker provides its own original icon; preserve the exact released bytes.
+    maker={'name': 'SOP 製作器', 'vector': 'assets/tools/sop-maker/icon.svg', 'icons': {'180': {'path': 'assets/tools/sop-maker/icon-180.png', 'sha256': 'a74911a31d9c7413a29192a0de4549c95dcf18dcfac62102c4ab7facc1fd1abe', 'purpose': 'any'}, '192': {'path': 'assets/tools/sop-maker/icon-192.png', 'sha256': '229ad515d55e42e579c176b226fe8721a404598ac125fc8f941c07b10521fd43', 'purpose': 'any'}, '512': {'path': 'assets/tools/sop-maker/icon-512.png', 'sha256': '2d3396c64f043a469f283b37e8d8f8965a0a0c2c09613e2e7143276a16116933', 'purpose': 'any maskable'}}, 'app': 'https://devilbats80224-pixel.github.io/sop-maker/', 'sop': 'https://devilbats80224-pixel.github.io/sop-maker/sop/', 'mode': 'original-vector'}
+    for asset in maker["icons"].values():
+        if hashlib.sha256((root/asset["path"]).read_bytes()).hexdigest()!=asset["sha256"]:raise ValueError("SOP maker original icon changed")
+    if hashlib.sha256((root/maker["vector"]).read_bytes()).hexdigest()!="06b8b116d0b09d4b61b7ca9879fee1180c445d075b58d9518bef5547b7552058":raise ValueError("SOP maker original vector changed")
+    out["sop-maker"]=maker
     (root/"assets"/"tool-icons.json").write_text(json.dumps({"schema":"fabhub-tool-icon-map-v2","tools":{k:out[k] for k in LINKS}},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__":main(Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parent.parent)

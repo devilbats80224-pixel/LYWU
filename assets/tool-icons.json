@@ -25,6 +25,30 @@
       "sop": "https://devilbats80224-pixel.github.io/sop-browser/sop/index.html",
       "mode": "original-vector"
     },
+    "sop-maker": {
+      "name": "SOP 製作器",
+      "vector": "assets/tools/sop-maker/icon.svg",
+      "icons": {
+        "180": {
+          "path": "assets/tools/sop-maker/icon-180.png",
+          "sha256": "a74911a31d9c7413a29192a0de4549c95dcf18dcfac62102c4ab7facc1fd1abe",
+          "purpose": "any"
+        },
+        "192": {
+          "path": "assets/tools/sop-maker/icon-192.png",
+          "sha256": "229ad515d55e42e579c176b226fe8721a404598ac125fc8f941c07b10521fd43",
+          "purpose": "any"
+        },
+        "512": {
+          "path": "assets/tools/sop-maker/icon-512.png",
+          "sha256": "2d3396c64f043a469f283b37e8d8f8965a0a0c2c09613e2e7143276a16116933",
+          "purpose": "any maskable"
+        }
+      },
+      "app": "https://devilbats80224-pixel.github.io/sop-maker/",
+      "sop": "https://devilbats80224-pixel.github.io/sop-maker/sop/",
+      "mode": "original-vector"
+    },
     "offline-manual-translator": {
       "name": "翻譯翻譯",
       "vector": "assets/tools/offline-manual-translator/icon.svg",

@@ -15,6 +15,8 @@ WORK_TOOLS = [
     "https://parts-order-log.vercel.app/",
 ]
 WORK_GUIDES = {WORK_TOOLS[0]: "https://devilbats80224-pixel.github.io/sop-browser/sop/index.html", WORK_TOOLS[1]: "https://devilbats80224-pixel.github.io/offline-manual-translator/sop/", WORK_TOOLS[2]: "https://machine-logbook-beta.vercel.app/sop/", WORK_TOOLS[3]: "https://parts-order-log.vercel.app/sop/index.html"}
+WORK_TOOLS.insert(1,"https://devilbats80224-pixel.github.io/sop-maker/")
+WORK_GUIDES[WORK_TOOLS[1]]="https://devilbats80224-pixel.github.io/sop-maker/sop/"
 OFFLINE_LINKS = [
     "https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html",
     "https://devilbats80224-pixel.github.io/gas-detector-app/sop/",
@@ -64,7 +66,7 @@ class Launcher(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "li" and "card" in attrs.get("class", "").split():
-            self.active = attrs.get("data-tool") in {"sop-browser", "offline-manual-translator", "machine-logbook", "parts-order-log"}
+            self.active = attrs.get("data-tool") in {"sop-browser", "sop-maker", "offline-manual-translator", "machine-logbook", "parts-order-log"}
         if not self.active and (tag == "h3" or (tag == "h2" and attrs.get("id") == "offline-note-title") or (tag == "p" and "tool-description" in attrs.get("class", "").split())):
             self.capture = tag
             self.captured = []
@@ -107,7 +109,7 @@ class LauncherTest(unittest.TestCase):
     def test_every_tool_has_compact_icon_pair_and_one_global_install_instruction(self):
         expected = '手機安裝：iOS Safari「分享」→「加入主畫面」；Android Chrome「⋮」→「加到主畫面」或「安裝應用程式」。'
         rows = re.findall(r'<li class="card" data-tool="([^"]+)">(.*?)</li>', self.html, flags=re.S)
-        self.assertEqual(len(rows), 12)
+        self.assertEqual(len(rows), 13)
         self.assertEqual(self.html.count(expected), 1)
         self.assertEqual(self.html.count('class="mobile-install"'), 1)
         self.assertLess(self.html.index(expected), self.html.index('data-tool='))
@@ -162,6 +164,22 @@ class LauncherTest(unittest.TestCase):
                     radii=[math.hypot(a-50,b-50)+sw for a in (x,x+w) for b in (y,y+h)]
                 elif tag in ("polygon","polyline"):
                     radii=[math.hypot(float(x)-50,float(y)-50)+sw for x,y in (q.split(",") for q in v["points"].split())]
+                elif tag=="path" and key=="sop-maker":
+                    # The independently released maker uses absolute straight-line SVG paths only.
+                    tokens=re.findall(r"[MLHVZ]|-?\d+(?:\.\d+)?",v["d"])
+                    self.assertEqual("".join(tokens),re.sub(r"\s+","",v["d"]))
+                    x=y=0.0; sx=sy=0.0; cmd=None
+                    while tokens:
+                        if tokens[0] in "MLHVZ":cmd=tokens.pop(0)
+                        elif cmd is None or cmd=="Z":self.fail("missing path command")
+                        if cmd in ("M","L"):
+                            x,y=float(tokens.pop(0)),float(tokens.pop(0))
+                            if cmd=="M":sx,sy=x,y;cmd="L"
+                        elif cmd=="H":x=float(tokens.pop(0))
+                        elif cmd=="V":y=float(tokens.pop(0))
+                        elif cmd=="Z":x,y=sx,sy
+                        else:self.fail("unsupported SOP maker path "+cmd)
+                        radii.append(math.hypot(x-50,y-50)+sw)
                 elif tag not in ("defs","rect"):
                     self.fail("unexpected vector shape: "+tag)
                 self.assertTrue(all(r<=40 for r in radii),key+" crosses maskable safe circle")
@@ -184,7 +202,7 @@ class LauncherTest(unittest.TestCase):
             self.assertEqual(sorted(x.name for x in (ROOT / path).iterdir()), ["index.html"])
 
     def test_work_section_links_to_public_root_pages_only(self):
-        self.assertEqual(self.page.external, [link for app in WORK_TOOLS for link in [app] + ([WORK_GUIDES[app]] if app in WORK_GUIDES else [])], "launcher must have four exact entry URLs plus only approved live guides, without invites")
+        self.assertEqual(self.page.external, [link for app in WORK_TOOLS for link in [app] + ([WORK_GUIDES[app]] if app in WORK_GUIDES else [])], "launcher must have five exact entry URLs plus only approved live guides, without invites")
         self.assertEqual(self.page.embeds, [])
         for text in ("SOP 管理", "翻譯翻譯", "機台日誌", "料件訂單", "需要連線", "既有私有權限"):
             self.assertIn(text, "".join(self.page.labels))
@@ -199,7 +217,7 @@ class LauncherTest(unittest.TestCase):
 
     def test_readme_matches_launcher_and_documents_installation(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("12 個工具網頁", readme)
+        self.assertIn("13 個工具網頁", readme)
         for url in WORK_TOOLS + list(WORK_GUIDES.values()):
             self.assertIn(url, readme)
         for i, (name, description) in enumerate(OFFLINE_TOOLS, 1):
