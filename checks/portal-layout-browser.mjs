@@ -54,6 +54,17 @@ for(const [engine,launcher,device] of [['ios',webkit,'iPhone 13'],['android',chr
        links:links.map(a=>({box:rect(a),text:a.textContent,href:a.getAttribute('href'),label:a.getAttribute('aria-label'),color:getComputedStyle(a).color,background:getComputedStyle(a).backgroundColor}))}
      })}
    })
+   if(width===390){
+    for(const id of ['gas-detector-app','gas-leak-response-app']){
+     const pixelSha=await page.locator('[data-tool="'+id+'"] img').evaluate(async img=>{
+      const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+      const pixels=ctx.getImageData(0,0,c.width,c.height).data;
+      const hash=await crypto.subtle.digest('SHA-256',pixels);
+      return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('');
+     });
+     assert.equal(pixelSha,iconMap[id].icons['1024'].pixelSha256RGBA,'actual browser decoded original pixels must remain identical');
+    }
+   }
    assert.equal(rows.scroll,rows.viewport,'no document horizontal overflow')
    assert.equal(rows.rows.length,13);assert(rows.install.bottom<rows.rows[0].box.y,'single phone note before all tools')
    const first=rows.rows[0]

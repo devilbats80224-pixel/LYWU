@@ -126,8 +126,10 @@
       "icons": {
         "1024": {
           "path": "assets/tools/gas-detector-app/icon-1024.png",
-          "sha256": "dd4eb8109a3d0e6d26dd740d30897f3541c50f1a240915ad5efadeb76d3b2291",
-          "purpose": "any"
+          "sha256": "21280cd78daabae0ac98761888b06eeaf0ad30c5b9788ae075804e0ce6ab2ba0",
+          "purpose": "any",
+          "sourceSha256": "dd4eb8109a3d0e6d26dd740d30897f3541c50f1a240915ad5efadeb76d3b2291",
+          "pixelSha256RGBA": "4c7f8569dbefe1c8c1491eaa482d377900f4f1b6917a2da0396d7531b2505b95"
         }
       },
       "app": "https://devilbats80224-pixel.github.io/gas-detector-app/index.single.html",
@@ -144,8 +146,10 @@
       "icons": {
         "1024": {
           "path": "assets/tools/gas-leak-response-app/icon-1024.png",
-          "sha256": "56eab51a531494236d33f4e1860dce3932500a937593c0ad2f8846ddf8d24c33",
-          "purpose": "any"
+          "sha256": "1f5358588e216c2baa8b271bd832b26fb7cabff155401d174808fd05e809e25f",
+          "purpose": "any",
+          "sourceSha256": "56eab51a531494236d33f4e1860dce3932500a937593c0ad2f8846ddf8d24c33",
+          "pixelSha256RGBA": "e06722fd8b0ec722c6f95ea9ada3a7e8c634b36c84e9f3825c33555d1d5d838e"
         }
       },
       "app": "https://devilbats80224-pixel.github.io/gas-leak-response-app/index.html",
