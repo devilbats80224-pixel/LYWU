@@ -146,7 +146,9 @@ class LauncherTest(unittest.TestCase):
                     "gas-leak-response-app":("538d47e3a19bab0f96d2e2eed53259ee33808993","site/leak-response-icon-v2.png","56eab51a531494236d33f4e1860dce3932500a937593c0ad2f8846ddf8d24c33")}
                 commit,path,digest=originals[key]
                 self.assertEqual(entry["source"],{"repo":key,"commit":commit,"path":path})
-                self.assertEqual(entry["icons"]["1024"]["sha256"],digest)
+                self.assertEqual(entry["icons"]["1024"]["sourceSha256"],digest)
+                pixels={"gas-detector-app":"4c7f8569dbefe1c8c1491eaa482d377900f4f1b6917a2da0396d7531b2505b95","gas-leak-response-app":"e06722fd8b0ec722c6f95ea9ada3a7e8c634b36c84e9f3825c33555d1d5d838e"}
+                self.assertEqual(entry["icons"]["1024"]["pixelSha256RGBA"],pixels[key])
                 self.assertEqual([p.name for p in (ROOT/"assets/tools"/key).iterdir()],["icon-1024.png"])
                 self.assertNotIn("vector",entry)
                 continue
